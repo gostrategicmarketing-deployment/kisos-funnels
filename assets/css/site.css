@@ -332,3 +332,31 @@ input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border-radius
 .bar.s2 i { background: #ffd27a; }
 .bar.s3 i { background: #ff7a7a; }
 .bar.s3 .bar-top span { color: #ff9a9a; }
+
+/* Booking calendar (book page): 3-day window, mirrors the GHL calendar */
+.cal { margin-top: 22px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 18px 16px 16px; }
+.cal-head { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.cal-head img { width: 38px; height: 38px; padding: 7px; border-radius: 10px; background: var(--deep-2); }
+.cal-head strong { display: block; font-size: 16px; }
+.cal-head span { font-size: 13px; color: var(--dim); }
+.cal-month { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+.cal-month strong { font-family: var(--head); font-size: 18px; }
+.cal-nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+.cal-nav:disabled { opacity: 0.25; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-dow span { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 0; }
+.cal-date { position: relative; aspect-ratio: 1; max-height: 46px; display: flex; align-items: center; justify-content: center; margin: 0 auto; width: 100%; border-radius: 50%; font: inherit; font-size: 15px; color: #4a4f4d; background: none; border: 0; }
+.cal-date.today::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--dim); }
+.cal-date.open { color: var(--mint); font-weight: 700; background: rgba(0, 206, 107, 0.1); cursor: pointer; }
+.cal-date.open:hover { background: rgba(0, 206, 107, 0.2); }
+.cal-date.sel { background: var(--mint); color: #06140d; }
+.cal-slots { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cal-day { font-weight: 600; margin: 0 0 12px; }
+.slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 520px) { .slots { grid-template-columns: repeat(3, 1fr); } }
+.slot { min-height: 46px; border-radius: 12px; border: 1px solid var(--mint); background: transparent; color: var(--mint); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; }
+.slot:hover { background: rgba(0, 206, 107, 0.1); }
+.slot.sel { background: var(--mint); color: #06140d; }
+.cal-tz { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
+.booked { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 16px; border-radius: 12px; background: rgba(0, 206, 107, 0.08); border: 1px solid var(--mint); color: var(--text); font-weight: 600; }
+.booked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(0, 206, 107, 0.2); }

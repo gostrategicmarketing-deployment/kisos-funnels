@@ -28,6 +28,7 @@
       <p class="eyebrow">Back-Office Breakdown confirmed</p>
       <h1>You're booked, <span class="accent" data-first-name>friend</span>.</h1>
       <p class="lede">Your Back-Office Breakdown with the KIS team is on the calendar, and the confirmation and invite are on the way to your inbox. Two quick things make the call worth your time.</p>
+      <p class="booked" id="booked" hidden></p>
     </div>
   </section>
 
@@ -68,6 +69,16 @@
     </div>
   </section>
 </main>
+
+<script>
+(function () {
+  var bk = (KIS.get("lead") || {}).booking;
+  if (!bk) return;
+  var s = new Date(bk.start), el = document.getElementById("booked");
+  el.textContent = s.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }) + " at " + s.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (bk.tz ? " (" + bk.tz + ")" : "");
+  el.hidden = false;
+})();
+</script>
 
 <footer class="foot">
   <div class="wrap">
