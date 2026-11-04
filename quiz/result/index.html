@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../assets/css/site.css">
 <script src="../../assets/js/funnel.js"></script>
 <script src="../../assets/js/quiz-data.js"></script>
+<script src="../../assets/js/calendar.js"></script>
 </head>
 <body class="glow">
 
@@ -98,6 +99,35 @@
   </section>
 </main>
 
+<!-- Back-Office Breakdown booking popup: calendar first, then contact details if we don't have them. -->
+<div class="sheet" id="bookSheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <button class="sheet-x" type="button" data-close aria-label="Close">&times;</button>
+    <div id="sheetCalStep">
+      <p class="eyebrow">Book your Back-Office Breakdown</p>
+      <h2 id="sheetTitle">Pick a time.</h2>
+      <div id="sheetCal"></div>
+      <div class="cta-row"><button class="btn block" type="button" id="sheetConfirm" disabled>Pick a time above</button></div>
+    </div>
+    <div id="sheetDetails" hidden>
+      <p class="eyebrow">Almost booked</p>
+      <h2>Where do we send the invite?</h2>
+      <p class="lede" id="sheetWhen" style="margin-top:10px"></p>
+      <!-- GHL: the calendar's own form collects these; this stands in for it. -->
+      <form class="form" id="sheetForm" novalidate style="margin-top:18px">
+        <div class="field"><label for="sfn">First name</label><input id="sfn" name="first_name" type="text" autocomplete="given-name"></div>
+        <div class="field"><label for="sem">Email</label><input id="sem" name="email" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field"><label for="sph">Mobile (for call reminders)</label><input id="sph" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="err" id="sErr" role="alert"></div>
+        <button class="btn block" type="submit">Confirm my Back-Office Breakdown</button>
+        <p class="consent">By booking you agree to receive calls, texts and emails from Keep It Simple about your Back-Office Breakdown. Message and data rates may apply. Reply STOP to opt out. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>
+      </form>
+      <button class="back" type="button" id="sheetBack">Change time</button>
+    </div>
+  </div>
+</div>
+
 <footer class="foot">
   <div class="wrap">
     <div>&copy; 2026 KIS. All rights reserved. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></div>
@@ -152,7 +182,7 @@
   var ctas = document.getElementById("ctas");
   function btn(label, href, ghost) {
     var b = document.createElement("a"); b.className = "btn block" + (ghost ? " ghost" : ""); b.textContent = label;
-    b.href = href; b.addEventListener("click", function (e) { e.preventDefault(); KIS.go(href); }); ctas.appendChild(b);
+    b.href = href; b.addEventListener("click", function (e) { e.preventDefault(); if (href === "../../book/") openBooking(); else KIS.go(href); }); ctas.appendChild(b);
   }
   var head = document.getElementById("ctaHead"), body = document.getElementById("ctaBody");
   if (!mine) {
@@ -193,6 +223,66 @@
     f.hidden = true;
     document.querySelector("[data-first-name]").textContent = fn;
     document.getElementById("emailDone").hidden = false;
+  });
+
+  // Booking popup: the CTA opens the calendar right here instead of the booking questions.
+  var sheet = document.getElementById("bookSheet"), mounted = false, pending = null;
+  var calStep = document.getElementById("sheetCalStep"), details = document.getElementById("sheetDetails");
+  function hasContact() { var l = KIS.get("lead") || {}; return !!(l.first_name && KIS.validEmail(l.email || "") && l.phone); }
+  function finish(slot, tz) {
+    var l = KIS.get("lead") || {};
+    l.booking = { start: slot.toISOString(), tz: tz };
+    KIS.set({ lead: l });
+    // GHL: the calendar books the appointment and fires Schedule; this stands in for it.
+    KIS.track("Schedule", { start: l.booking.start, source: "quiz", archetype: a.id });
+    KIS.go("../../confirmed/");
+  }
+  function openBooking() {
+    var l = KIS.get("lead") || {};
+    document.getElementById("sheetTitle").textContent = l.first_name ? "Pick a time, " + l.first_name + "." : "Pick a time.";
+    if (!mounted) {
+      mounted = true;
+      KIS.mountCalendar(document.getElementById("sheetCal"), {
+        logo: "../../assets/img/kis-mark-white.png",
+        confirmBtn: document.getElementById("sheetConfirm"),
+        label: function (when) { return (hasContact() ? "Confirm " : "Continue: ") + when; },
+        onConfirm: function (slot, tz, when) {
+          if (hasContact()) { finish(slot, tz); return; }
+          pending = { slot: slot, tz: tz };
+          var f = document.getElementById("sheetForm"), cur = KIS.get("lead") || {};
+          ["first_name", "email", "phone"].forEach(function (k) { if (cur[k]) f[k].value = cur[k]; });
+          document.getElementById("sheetWhen").textContent = when + ", a video call with the KIS team.";
+          calStep.hidden = true; details.hidden = false;
+          sheet.querySelector(".sheet-panel").scrollTop = 0;
+        }
+      });
+    }
+    calStep.hidden = false; details.hidden = true;
+    sheet.hidden = false;
+    document.documentElement.classList.add("sheet-open");
+    requestAnimationFrame(function () { sheet.classList.add("show"); });
+    KIS.track("BookOpen", { source: "quiz", archetype: a.id });
+  }
+  function closeBooking() {
+    sheet.classList.remove("show");
+    document.documentElement.classList.remove("sheet-open");
+    setTimeout(function () { sheet.hidden = true; }, 250);
+  }
+  sheet.querySelectorAll("[data-close]").forEach(function (x) { x.addEventListener("click", closeBooking); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) closeBooking(); });
+  document.getElementById("sheetBack").addEventListener("click", function () { details.hidden = true; calStep.hidden = false; });
+  document.getElementById("sheetForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this, err = document.getElementById("sErr");
+    var fn = f.first_name.value.trim(), em = f.email.value.trim(), ph = f.phone.value.trim();
+    if (!fn) { err.textContent = "Please add your first name."; return; }
+    if (!KIS.validEmail(em)) { err.textContent = "Please add a valid email."; return; }
+    if (ph.replace(/\D/g, "").length < 7) { err.textContent = "Please add a mobile number for reminders."; return; }
+    var l = KIS.get("lead") || {};
+    l.first_name = fn; l.email = em; l.phone = ph;
+    KIS.set({ lead: l });
+    KIS.track("QualifiedLead", { revenue: l.revenue, source: "quiz" });
+    finish(pending.slot, pending.tz);
   });
 
   // Share: sends people to the test itself, with the score in the message text only.

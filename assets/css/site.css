@@ -360,3 +360,19 @@ input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border-radius
 .cal-tz { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
 .booked { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 16px; border-radius: 12px; background: rgba(0, 206, 107, 0.08); border: 1px solid var(--mint); color: var(--text); font-weight: 600; }
 .booked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(0, 206, 107, 0.2); }
+
+/* Booking popup (quiz result) */
+.sheet { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet[hidden] { display: none; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.25s ease; }
+.sheet-panel { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--bg); border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 26px 20px calc(24px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.3s cubic-bezier(.2,.9,.3,1); }
+.sheet.show .sheet-backdrop { opacity: 1; }
+.sheet.show .sheet-panel { transform: none; }
+.sheet-panel h2 { font-size: clamp(24px, 6vw, 30px); }
+.sheet-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+@media (min-width: 720px) {
+  .sheet { align-items: center; }
+  .sheet-panel { border-radius: 22px; border-bottom: 1px solid var(--line-strong); transform: translateY(24px) scale(0.98); opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease; }
+  .sheet.show .sheet-panel { opacity: 1; }
+}
