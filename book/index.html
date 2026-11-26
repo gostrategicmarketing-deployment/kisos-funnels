@@ -31,42 +31,85 @@
       <div class="q on" data-intro>
         <p class="eyebrow">Book your Back-Office Breakdown</p>
         <h1>Let's see if KIS OS <span class="accent">fits your business.</span></h1>
-        <p class="lede">A Back-Office Breakdown is a call with the KIS team. Three quick taps, then pick a time. You leave the call with your primary operating constraint and a candid fit decision.</p>
+        <p class="lede">A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.</p>
         <div class="cta-row"><button class="btn block" type="button" id="start">Let's go</button></div>
-        <p class="cta-note">About 30 seconds.</p>
+        <p class="cta-note">About a minute.</p>
       </div>
 
+      <!-- Booking questions: the KIS sales team's pre-call list (2026-11-26) plus its disqualifiers. -->
       <div class="q" data-key="business">
-        <h2>What best describes your business?</h2>
+        <h2>Do you coach online?</h2>
         <div class="choices">
-          <button class="choice" type="button" data-v="online_coach">Online fitness or health coach</button>
-          <button class="choice" type="button" data-v="gym_owner">Gym or studio owner</button>
-          <button class="choice" type="button" data-v="hybrid">Hybrid: online and in person</button>
-          <button class="choice" type="button" data-v="nutrition">Nutrition or wellness brand</button>
-          <button class="choice" type="button" data-v="other">Something else</button>
+          <button class="choice" type="button" data-v="online">Yes, online coaching is my business</button>
+          <button class="choice" type="button" data-v="hybrid">Yes, online plus in person</button>
+          <button class="choice" type="button" data-v="in_person" data-dq>No, I only work in person</button>
+          <button class="choice" type="button" data-v="vendor" data-dq>I run an agency or sell to coaches</button>
+          <button class="choice" type="button" data-v="other" data-dq>My business isn't fitness, health or coaching</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="location">
+        <h2>Where is your business based?</h2>
+        <div class="choices">
+          <button class="choice" type="button" data-v="us">United States</button>
+          <button class="choice" type="button" data-v="ca">Canada</button>
+          <button class="choice" type="button" data-v="other" data-dq>Somewhere else</button>
         </div>
       </div>
 
       <div class="q" data-key="revenue">
         <h2>Roughly what do you collect in a month?</h2>
-        <p class="hint">So we send you to the right call.</p>
+        <p class="hint">So we send you to the right next step.</p>
         <div class="choices">
-          <button class="choice" type="button" data-v="0">Under $10K</button>
-          <button class="choice" type="button" data-v="10000">$10K to $20K</button>
-          <button class="choice" type="button" data-v="20000">$20K to $30K</button>
-          <button class="choice" type="button" data-v="30000">$30K to $50K</button>
-          <button class="choice" type="button" data-v="50000">$50K to $100K</button>
-          <button class="choice" type="button" data-v="100000">$100K or more</button>
+          <button class="choice" type="button" data-v="0">Under $5K, or fewer than 10 clients</button>
+          <button class="choice" type="button" data-v="5000">$5K to $20K</button>
+          <button class="choice" type="button" data-v="20000">$20K to $50K</button>
+          <button class="choice" type="button" data-v="50000">$50K or more</button>
         </div>
       </div>
 
-      <div class="q" data-key="onboarding">
-        <h2>A new client pays you. What happens next?</h2>
+      <div class="q" data-key="tools" data-multi>
+        <h2>What do you pay for today to run leads, sales, onboarding and delivery?</h2>
+        <p class="hint">Tap all that apply.</p>
         <div class="choices">
-          <button class="choice" type="button" data-v="manual">Me or my team onboard them by hand</button>
-          <button class="choice" type="button" data-v="partial">Part automated, part manual</button>
-          <button class="choice" type="button" data-v="auto">It runs on its own: intake, coach assigned, Trainerize ready</button>
+          <button class="choice" type="button" data-v="ghl">GoHighLevel</button>
+          <button class="choice" type="button" data-v="trainerize">Trainerize</button>
+          <button class="choice" type="button" data-v="other_app">Another coaching app (TrueCoach, Everfit, Hubfit, others)</button>
+          <button class="choice" type="button" data-v="email_dm">Email or DM tools (Kit, ManyChat, others)</button>
+          <button class="choice" type="button" data-v="course">Course or community platform</button>
+          <button class="choice" type="button" data-v="manual">Mostly spreadsheets and DMs</button>
         </div>
+        <div class="cta-row"><button class="btn block" type="button" data-next disabled>Next</button></div>
+      </div>
+
+      <div class="q" data-key="why_now">
+        <h2>Why is now the right time for a call?</h2>
+        <div class="choices">
+          <button class="choice" type="button" data-v="leads_slip">Leads are slipping through follow-up</button>
+          <button class="choice" type="button" data-v="tool_costs">I'm paying for tools that don't talk to each other</button>
+          <button class="choice" type="button" data-v="capacity">More clients than my setup can handle</button>
+          <button class="choice" type="button" data-v="growth">A launch, ads or a new hire is coming</button>
+          <button class="choice" type="button" data-v="other">Something else</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="invest">
+        <h2>If it's the right fit, are you in a position to invest in the next 30 days?</h2>
+        <div class="choices">
+          <button class="choice" type="button" data-v="yes">Yes</button>
+          <button class="choice" type="button" data-v="depends">Depends on the plan</button>
+          <button class="choice" type="button" data-v="no">Not in the next 30 days</button>
+        </div>
+      </div>
+
+      <div class="q" data-key="must_have" data-text>
+        <h2>What has to be there for this to make sense for you?</h2>
+        <p class="hint">A line or two is plenty.</p>
+        <div class="field" style="margin-top:22px">
+          <label for="mh" class="sr-only">What has to be there</label>
+          <textarea id="mh" rows="4" maxlength="600" placeholder="For example: keep my coaching app, and stop chasing payments by hand."></textarea>
+        </div>
+        <div class="cta-row"><button class="btn block" type="button" data-next>Next</button></div>
       </div>
 
       <!-- GHL: post these answers + contact to the GHL form, then show the calendar. -->
@@ -116,58 +159,83 @@
 (function () {
   var steps = Array.prototype.slice.call(document.querySelectorAll(".q"));
   var idx = {}; steps.forEach(function (s, n) { idx[s.getAttribute("data-key") || "intro"] = n; });
-  var QUESTIONS = ["business", "revenue", "onboarding"];
-  var i = 0, lead = KIS.get("lead") || {};
-  if (new URLSearchParams(location.search).get("reset")) { delete lead.business; delete lead.revenue; delete lead.onboarding; KIS.set({ lead: lead }); }
+  var QUESTIONS = ["business", "location", "revenue", "tools", "why_now", "invest", "must_have"];
+  var i = 0, hist = [], lead = KIS.get("lead") || {};
+  if (new URLSearchParams(location.search).get("reset")) { QUESTIONS.forEach(function (k) { delete lead[k]; }); delete lead.dq; KIS.set({ lead: lead }); }
   var bar = document.getElementById("bar"), back = document.getElementById("back"), qcount = document.getElementById("qcount");
   var f = document.getElementById("contactForm");
   ["first_name", "email", "phone"].forEach(function (k) { if (lead[k]) f[k].value = lead[k]; });
 
   function label(key) {
     var q = QUESTIONS.indexOf(key);
-    if (q > -1) return "Question " + (q + 1) + " of 3";
+    if (q > -1) return "Question " + (q + 1) + " of " + QUESTIONS.length;
     return { intro: "Back-Office Breakdown", contact: "Almost there", calendar: "Pick a time" }[key];
   }
-  function go(n) {
+  function show(n) {
     steps[i].classList.remove("on");
     i = n;
     steps[i].classList.add("on");
     var key = steps[i].getAttribute("data-key") || "intro";
     bar.style.width = (i / (steps.length - 1) * 100) + "%";
-    back.hidden = i === 0;
+    back.hidden = hist.length === 0;
     qcount.textContent = label(key);
     document.querySelectorAll("[data-first-name]").forEach(function (el) { if (lead.first_name) el.textContent = lead.first_name; });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function go(n) { hist.push(i); show(n); }
+  // Disqualifiers (KIS sales team, 2026-11-26): not an online coach, outside the US and Canada, under about $5K a month.
+  function dqReason() {
+    if (["in_person", "vendor", "other"].indexOf(lead.business) > -1) return "business";
+    if (lead.location === "other") return "location";
+    if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
+    return null;
+  }
   // First unanswered question; quiz-funnel leads skip what they already told us.
   function next() {
-    for (var q = 0; q < QUESTIONS.length; q++) if (lead[QUESTIONS[q]] == null) return idx[QUESTIONS[q]];
-    if (Number(lead.revenue) < KIS.ICP_FLOOR) { KIS.track("DisqualifiedLead", { revenue: lead.revenue }); KIS.go("../not-yet/"); return null; }
+    for (var q = 0; q < QUESTIONS.length; q++) {
+      var r = dqReason();
+      if (r) { lead.dq = r; KIS.set({ lead: lead }); KIS.track("DisqualifiedLead", { reason: r, business: lead.business, location: lead.location, revenue: lead.revenue }); KIS.go("../not-yet/"); return null; }
+      if (lead[QUESTIONS[q]] == null) return idx[QUESTIONS[q]];
+    }
     return idx.contact;
   }
   function advance() { var n = next(); if (n != null) go(n); }
+  function save(key, v) { lead[key] = v; delete lead.dq; KIS.set({ lead: lead }); }
 
   document.getElementById("start").addEventListener("click", function () { KIS.track("BookStart"); advance(); });
-  back.addEventListener("click", function () {
-    var key = steps[i].getAttribute("data-key");
-    if (QUESTIONS.indexOf(key) > -1) delete lead[QUESTIONS[QUESTIONS.indexOf(key) - 1]];
-    if (key === "contact") delete lead.onboarding;
-    KIS.set({ lead: lead });
-    go(Math.max(0, i - 1));
-  });
+  back.addEventListener("click", function () { if (hist.length) show(hist.pop()); back.hidden = hist.length === 0; });
 
   QUESTIONS.forEach(function (key) {
     var step = steps[idx[key]];
+    var nextBtn = step.querySelector("[data-next]");
+    if (step.hasAttribute("data-text")) {
+      var ta = step.querySelector("textarea");
+      if (lead[key]) ta.value = lead[key];
+      nextBtn.addEventListener("click", function () { save(key, ta.value.trim()); advance(); });
+      return;
+    }
+    var multi = step.hasAttribute("data-multi");
+    var picked = multi ? (lead[key] || []).slice() : null;
     step.querySelectorAll(".choice").forEach(function (btn) {
-      if (lead[key] === btn.getAttribute("data-v")) btn.classList.add("sel");
+      var v = btn.getAttribute("data-v");
+      if (multi ? picked.indexOf(v) > -1 : lead[key] === v) btn.classList.add("sel");
       btn.addEventListener("click", function () {
+        if (multi) {
+          var at = picked.indexOf(v);
+          if (at > -1) { picked.splice(at, 1); btn.classList.remove("sel"); } else { picked.push(v); btn.classList.add("sel"); }
+          nextBtn.disabled = picked.length === 0;
+          return;
+        }
         step.querySelectorAll(".choice").forEach(function (b) { b.classList.remove("sel"); });
         btn.classList.add("sel");
-        lead[key] = btn.getAttribute("data-v");
-        KIS.set({ lead: lead });
+        save(key, v);
         setTimeout(advance, 180);
       });
     });
+    if (multi) {
+      nextBtn.disabled = picked.length === 0;
+      nextBtn.addEventListener("click", function () { save(key, picked.slice()); advance(); });
+    }
   });
 
   f.addEventListener("submit", function (e) {
@@ -181,7 +249,7 @@
     lead.first_name = fn; lead.email = em; lead.phone = ph;
     KIS.set({ lead: lead });
     // GHL: post the form here (starts the booking-abandon emails if no booking follows).
-    KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business });
+    KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
     go(idx.calendar);
   });
 

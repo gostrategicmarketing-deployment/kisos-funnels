@@ -26,21 +26,35 @@
     <div class="wrap">
       <p class="eyebrow">An honest answer</p>
       <h1>KIS OS probably isn't your <span class="accent">next step yet.</span></h1>
-      <p class="lede">Thanks, <span data-first-name>friend</span>. KIS OS is built for businesses that already have a proven offer and consistent demand. If KIS OS is not the right next step, we would rather say so now.</p>
+      <p class="lede" id="why">Thanks, <span data-first-name>friend</span>. KIS OS is built for online coaches in the US and Canada who already have clients coming in. If it is not the right next step, we would rather say so now.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>What comes first: steady demand.</h2>
-      <p class="lede">Get the offer proven and clients coming in consistently. Once demand is steady, the back end becomes the bottleneck, and that is the stage KIS OS is built for.</p>
+      <h2 data-size-only>What comes first: steady demand.</h2>
+      <p class="lede" data-size-only>Get the offer proven and clients coming in consistently. Once demand is steady, the back end becomes the bottleneck, and that is the stage KIS OS is built for.</p>
       <div class="cta-row">
         <a class="btn ghost block" href="../vsl/" data-keep>Watch how KIS OS works</a>
       </div>
-      <p class="cta-note">Numbers changed since you filled this in? <a href="../book/?reset=1" data-keep>Update your answers</a>.</p>
+      <p class="cta-note">Answered something wrong? <a href="../book/?reset=1" data-keep>Update your answers</a>.</p>
     </div>
   </section>
 </main>
+
+<script>
+(function () {
+  // Reason-specific line, set by the booking questions (lead.dq).
+  var lead = KIS.get("lead") || {}, el = document.getElementById("why");
+  var lines = {
+    business: "KIS OS is built for online fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in person only, is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
+    location: "Right now KIS OS works with coaches in the US and Canada, so we can't take your call yet.",
+    size: "KIS OS is built for coaches who already have a proven offer and clients coming in. Under about $5K a month or 10 clients, the system isn't your bottleneck yet."
+  };
+  if (lead.dq === "business" || lead.dq === "location") document.querySelectorAll("[data-size-only]").forEach(function (n) { n.hidden = true; });
+  if (lines[lead.dq]) el.textContent = (lead.first_name ? "Thanks, " + lead.first_name + ". " : "Thanks. ") + lines[lead.dq];
+})();
+</script>
 
 <footer class="foot">
   <div class="wrap">

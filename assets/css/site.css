@@ -119,7 +119,7 @@ p { margin: 0 0 14px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .form { display: grid; gap: 12px; }
 .field label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
-input[type="text"], input[type="email"], input[type="tel"], select {
+input[type="text"], input[type="email"], input[type="tel"], select, textarea {
   width: 100%; min-height: 52px; padding: 0 16px;
   background: var(--bg); color: var(--text);
   border: 1px solid var(--line-strong); border-radius: 12px;
@@ -376,3 +376,12 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   .sheet-panel { border-radius: 22px; border-bottom: 1px solid var(--line-strong); transform: translateY(24px) scale(0.98); opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease; }
   .sheet.show .sheet-panel { opacity: 1; }
 }
+
+/* Booking questions (2026-11-26): free-text answer, multi-select ticks, screen-reader-only labels. */
+textarea { min-height: 120px; padding: 14px 16px; line-height: 1.45; resize: vertical; }
+textarea::placeholder { color: #5f6462; }
+textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+[data-multi] .choice { position: relative; padding-right: 48px; }
+[data-multi] .choice::after { content: ""; position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; margin-top: -10px; border: 1px solid var(--line-strong); border-radius: 5px; }
+[data-multi] .choice.sel::after { background: var(--mint); border-color: var(--mint); box-shadow: inset 0 0 0 3px var(--surface); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

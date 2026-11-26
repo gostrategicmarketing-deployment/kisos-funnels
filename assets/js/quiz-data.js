@@ -56,10 +56,10 @@
       { t: "Vibes.", s: 3, r: "Vibes are great for playlists. Less great for payroll." }
     ] },
     { area: null, key: "revenue", emoji: "📈", q: "Last one. How big is the machine right now?", hint: "Roughly what you collect in a month. It changes which next step we suggest.", options: [
-      { t: "Under $10K a month", v: "0", r: "Early days. Good time to build it right." },
-      { t: "$10K to $30K a month", v: "10000", r: "The stage where the cracks start to show." },
-      { t: "$30K to $100K a month", v: "30000", r: "Real demand. This is where back ends start to creak." },
-      { t: "$100K+ a month", v: "100000", r: "Big machine. Every handoff matters more at this size." }
+      { t: "Under $5K a month", v: "0", r: "Early days. Good time to build it right." },
+      { t: "$5K to $20K a month", v: "5000", r: "The stage where the cracks start to show." },
+      { t: "$20K to $50K a month", v: "20000", r: "Real demand. This is where back ends start to creak." },
+      { t: "$50K+ a month", v: "50000", r: "Big machine. Every handoff matters more at this size." }
     ] }
   ];
 

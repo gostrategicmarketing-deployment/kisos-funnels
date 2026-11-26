@@ -5,9 +5,10 @@
 
   var KIS = (window.KIS = window.KIS || {});
 
-  // ICP floor in USD/month collected ($30K+, set 2026-10-30).
+  // ICP floor in USD/month collected. $5K from the KIS sales team's disqualifiers (2026-11-26:
+  // "under about 10 clients or about $5K a month"). Was $30K (2026-10-30).
   // Change this one number to move the qualify / not-yet line on both funnels.
-  KIS.ICP_FLOOR = 30000;
+  KIS.ICP_FLOOR = 5000;
 
   var TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
   var STORE = "kis_funnel";
