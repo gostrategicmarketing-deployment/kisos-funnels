@@ -129,6 +129,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 input::placeholder { color: #5f6462; }
 .err { color: #ff8a8a; font-size: 14px; min-height: 1em; }
 .consent { font-size: 12px; color: var(--dim); line-height: 1.45; }
+.consent-check { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 4px; cursor: pointer; }
+.consent-check input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--green, #00CE6B); }
 
 /* Lists */
 .list { list-style: none; padding: 0; margin: 20px 0 0; }

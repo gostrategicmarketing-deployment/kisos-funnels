@@ -71,10 +71,12 @@
       '<form class="form" novalidate style="margin-top:22px">' +
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
-      '<div class="field"><label for="ap-ph">Mobile (for call reminders)</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+      '<div class="field"><label for="ap-ph">Mobile</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+      '<div class="field"><label for="ap-pe">Partner or co-founder joining? Their email (optional)</label><input id="ap-pe" name="partner_email" type="email" autocomplete="off" inputmode="email"></div>' +
+      '<label class="consent consent-check"><input type="checkbox" name="sms_ok"> <span>I agree Keep It Simple (KIS) may call and text me at this number about my Back-Office Breakdown and KIS OS, including with automated technology. Consent is not a condition of purchase. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>' +
+      '<p class="consent">We email your invite and call details either way. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></p>' +
       '<div class="err" role="alert" data-err></div>' +
       '<button class="btn block" type="submit">Next: pick a time</button>' +
-      '<p class="consent">By continuing you agree to receive calls, texts and emails from Keep It Simple about your Back-Office Breakdown. Message and data rates may apply. Reply STOP to opt out. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>' +
       '</form></div>';
     h += '<div class="q" data-key="calendar"><h2>Pick a time, <span class="accent" data-first-name>friend</span>.</h2>' +
       '<div data-cal></div><div class="cta-row"><button class="btn block" type="button" data-confirm disabled>Pick a time above</button></div></div>';
@@ -201,9 +203,11 @@
       var fn = f.first_name.value.trim(), em = f.email.value.trim(), ph = f.phone.value.trim();
       if (!fn) { err.textContent = "Please add your first name."; return; }
       if (!KIS.validEmail(em)) { err.textContent = "Please add a valid email."; return; }
-      if (ph.replace(/\D/g, "").length < 7) { err.textContent = "Please add a mobile number for reminders."; return; }
+      if (ph.replace(/\D/g, "").length < 7) { err.textContent = "Please add a mobile number."; return; }
+      var pe = f.partner_email.value.trim();
+      if (pe && !KIS.validEmail(pe)) { err.textContent = "Please check your partner's email, or leave it blank."; return; }
       err.textContent = "";
-      lead.first_name = fn; lead.email = em; lead.phone = ph;
+      lead.first_name = fn; lead.email = em; lead.phone = ph; lead.partner_email = pe; lead.sms_ok = f.sms_ok.checked;
       KIS.set({ lead: lead });
       // GHL: post the form here (starts the booking-abandon emails if no booking follows).
       KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
