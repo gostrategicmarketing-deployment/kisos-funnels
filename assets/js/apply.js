@@ -1,0 +1,227 @@
+/* Back-Office Breakdown application: the booking questions, contact step and calendar.
+   One component, mounted inline on the VSL page (#apply) and on /book/.
+   Questions and disqualifiers: the KIS sales team's pre-call list (2026-11-26).
+   Disqualified visitors get the "not yet" answer in place, no page change.
+   Needs funnel.js and calendar.js. */
+(function () {
+  "use strict";
+  var KIS = (window.KIS = window.KIS || {});
+
+  var QUESTIONS = [
+    { key: "business", q: "Do you coach online?", options: [
+      ["online", "Yes, online coaching is my business"],
+      ["hybrid", "Yes, online plus in person"],
+      ["in_person", "No, I only work in person", 1],
+      ["vendor", "I run an agency or sell to coaches", 1],
+      ["other", "My business isn't fitness, health or coaching", 1]] },
+    { key: "location", q: "Where is your business based?", options: [
+      ["us", "United States"], ["ca", "Canada"], ["other", "Somewhere else", 1]] },
+    { key: "revenue", q: "Roughly what do you collect in a month?", hint: "So we send you to the right next step.", options: [
+      ["0", "Under $5K, or fewer than 10 clients"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
+    { key: "tools", multi: true, q: "What do you pay for today to run leads, sales, onboarding and delivery?", hint: "Tap all that apply.", options: [
+      ["ghl", "GoHighLevel"], ["trainerize", "Trainerize"],
+      ["other_app", "Another coaching app (TrueCoach, Everfit, Hubfit, others)"],
+      ["email_dm", "Email or DM tools (Kit, ManyChat, others)"],
+      ["course", "Course or community platform"], ["manual", "Mostly spreadsheets and DMs"]] },
+    { key: "why_now", q: "Why is now the right time for a call?", options: [
+      ["leads_slip", "Leads are slipping through follow-up"],
+      ["tool_costs", "I'm paying for tools that don't talk to each other"],
+      ["capacity", "More clients than my setup can handle"],
+      ["growth", "A launch, ads or a new hire is coming"],
+      ["other", "Something else"]] },
+    { key: "invest", q: "If it's the right fit, are you in a position to invest in the next 30 days?", options: [
+      ["yes", "Yes"], ["depends", "Depends on the plan"], ["no", "Not in the next 30 days"]] },
+    { key: "must_have", text: true, q: "What has to be there for this to make sense for you?", hint: "A line or two is plenty.",
+      placeholder: "For example: keep my coaching app, and stop chasing payments by hand." }
+  ];
+  var KEYS = QUESTIONS.map(function (q) { return q.key; });
+
+  var NOT_YET = {
+    business: "KIS OS is built for online fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in person only, is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
+    location: "Right now KIS OS works with coaches in the US and Canada, so we can't take your call yet.",
+    size: "KIS OS is built for coaches who already have a proven offer and clients coming in. Under about $5K a month or 10 clients, the system isn't your bottleneck yet."
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function markup(o) {
+    var h = '<div class="apply-bar"><div class="progress" aria-hidden="true"><i data-bar></i></div><span class="apply-count" data-count></span></div>';
+    h += '<div class="q on" data-key="intro">' +
+      '<p class="eyebrow">Book your Back-Office Breakdown</p>' +
+      '<' + o.titleTag + '>Let\'s see if KIS OS <span class="accent">fits your business.</span></' + o.titleTag + '>' +
+      '<p class="lede">A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.</p>' +
+      '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
+      '<p class="cta-note">About a minute.</p></div>';
+    QUESTIONS.forEach(function (q) {
+      h += '<div class="q" data-key="' + q.key + '"' + (q.multi ? " data-multi" : "") + (q.text ? " data-text" : "") + '>';
+      h += '<h2>' + esc(q.q) + '</h2>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : "");
+      if (q.text) {
+        h += '<div class="field" style="margin-top:22px"><label class="sr-only" for="ap-' + q.key + '">' + esc(q.q) + '</label>' +
+          '<textarea id="ap-' + q.key + '" rows="4" maxlength="600" placeholder="' + esc(q.placeholder) + '"></textarea></div>' +
+          '<div class="cta-row"><button class="btn block" type="button" data-next>Next</button></div>';
+      } else {
+        h += '<div class="choices">' + q.options.map(function (op) {
+          return '<button class="choice" type="button" data-v="' + op[0] + '">' + esc(op[1]) + '</button>';
+        }).join("") + '</div>';
+        if (q.multi) h += '<div class="cta-row"><button class="btn block" type="button" data-next disabled>Next</button></div>';
+      }
+      h += '</div>';
+    });
+    h += '<div class="q" data-key="contact"><h2>Good fit. <span class="accent">Where do we send the invite?</span></h2>' +
+      '<form class="form" novalidate style="margin-top:22px">' +
+      '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
+      '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
+      '<div class="field"><label for="ap-ph">Mobile (for call reminders)</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+      '<div class="err" role="alert" data-err></div>' +
+      '<button class="btn block" type="submit">Next: pick a time</button>' +
+      '<p class="consent">By continuing you agree to receive calls, texts and emails from Keep It Simple about your Back-Office Breakdown. Message and data rates may apply. Reply STOP to opt out. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>' +
+      '</form></div>';
+    h += '<div class="q" data-key="calendar"><h2>Pick a time, <span class="accent" data-first-name>friend</span>.</h2>' +
+      '<div data-cal></div><div class="cta-row"><button class="btn block" type="button" data-confirm disabled>Pick a time above</button></div></div>';
+    h += '<div class="q" data-key="notyet"><p class="eyebrow">An honest answer</p>' +
+      '<h2>KIS OS probably isn\'t your <span class="accent">next step yet.</span></h2>' +
+      '<p class="lede" data-why></p>' +
+      '<div class="cta-row"><a class="btn ghost block" href="' + o.videoHref + '" data-video>Watch how KIS OS works</a></div>' +
+      '<p class="cta-note">Answered something wrong? <a href="#" data-restart>Start over</a>.</p></div>';
+    h += '<button class="back" type="button" data-back hidden>Back</button>';
+    return h;
+  }
+
+  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget } */
+  KIS.mountApply = function (root, opts) {
+    opts = opts || {};
+    root.classList.add("apply");
+    root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/" });
+    var $ = function (s) { return root.querySelector(s); };
+    var steps = Array.prototype.slice.call(root.querySelectorAll(".q"));
+    var idx = {}; steps.forEach(function (s, n) { idx[s.getAttribute("data-key")] = n; });
+    var flow = steps.length - 1; // the not-yet step is not part of the progress count
+    var i = 0, hist = [], lead = KIS.get("lead") || {};
+    if (new URLSearchParams(location.search).get("reset")) { KEYS.forEach(function (k) { delete lead[k]; }); delete lead.dq; KIS.set({ lead: lead }); }
+    var bar = $("[data-bar]"), count = $("[data-count]"), back = $("[data-back]"), f = $("form");
+    var scrollTo = opts.scrollTarget || root;
+    ["first_name", "email", "phone"].forEach(function (k) { if (lead[k]) f[k].value = lead[k]; });
+
+    function label(key) {
+      var q = KEYS.indexOf(key);
+      if (q > -1) return "Question " + (q + 1) + " of " + KEYS.length;
+      return { intro: "", contact: "Almost there", calendar: "Pick a time", notyet: "" }[key];
+    }
+    function show(n, noScroll) {
+      steps[i].classList.remove("on");
+      i = n;
+      steps[i].classList.add("on");
+      var key = steps[i].getAttribute("data-key");
+      bar.style.width = (key === "notyet" ? 100 : i / (flow - 1) * 100) + "%";
+      root.classList.toggle("started", key !== "intro");
+      back.hidden = hist.length === 0 || key === "notyet" || hist[hist.length - 1] === idx.intro;
+      count.textContent = label(key);
+      root.querySelectorAll("[data-first-name]").forEach(function (el) { if (lead.first_name) el.textContent = lead.first_name; });
+      if (!noScroll) scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function go(n) { hist.push(i); show(n); }
+    function dqReason() {
+      if (["in_person", "vendor", "other"].indexOf(lead.business) > -1) return "business";
+      if (lead.location === "other") return "location";
+      if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
+      return null;
+    }
+    // Next unanswered question; answers already in sessionStorage are skipped.
+    function next() {
+      for (var q = 0; q < KEYS.length; q++) {
+        var r = dqReason();
+        if (r) {
+          lead.dq = r; KIS.set({ lead: lead });
+          KIS.track("DisqualifiedLead", { reason: r, business: lead.business, location: lead.location, revenue: lead.revenue });
+          $("[data-why]").textContent = (lead.first_name ? "Thanks, " + lead.first_name + ". " : "Thanks. ") + NOT_YET[r];
+          return idx.notyet;
+        }
+        if (lead[KEYS[q]] == null) return idx[KEYS[q]];
+      }
+      return idx.contact;
+    }
+    function advance() { go(next()); }
+    function save(key, v) { lead[key] = v; delete lead.dq; KIS.set({ lead: lead }); }
+    function restart() {
+      KEYS.forEach(function (k) { delete lead[k]; }); delete lead.dq; KIS.set({ lead: lead });
+      root.querySelectorAll(".choice.sel").forEach(function (b) { b.classList.remove("sel"); });
+      root.querySelectorAll("textarea").forEach(function (t) { t.value = ""; });
+      root.querySelectorAll("[data-multi] [data-next]").forEach(function (b) { b.disabled = true; });
+      multiPicked = {};
+      hist = []; show(idx.intro);
+    }
+
+    // Public: start (or resume) from any "Book" button on the page.
+    root.start = function () {
+      if (steps[i].getAttribute("data-key") === "intro") { KIS.track("BookStart"); advance(); }
+      else scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    $("[data-start]").addEventListener("click", root.start);
+    back.addEventListener("click", function () { if (hist.length) show(hist.pop()); });
+    $("[data-restart]").addEventListener("click", function (e) { e.preventDefault(); restart(); });
+    if (opts.onVideo) $("[data-video]").addEventListener("click", function (e) { e.preventDefault(); opts.onVideo(); });
+
+    var multiPicked = {};
+    QUESTIONS.forEach(function (q) {
+      var step = steps[idx[q.key]], nextBtn = step.querySelector("[data-next]");
+      if (q.text) {
+        var ta = step.querySelector("textarea");
+        if (lead[q.key]) ta.value = lead[q.key];
+        nextBtn.addEventListener("click", function () { save(q.key, ta.value.trim()); advance(); });
+        return;
+      }
+      if (q.multi) multiPicked[q.key] = (lead[q.key] || []).slice();
+      step.querySelectorAll(".choice").forEach(function (btn) {
+        var v = btn.getAttribute("data-v");
+        if (q.multi ? multiPicked[q.key].indexOf(v) > -1 : lead[q.key] === v) btn.classList.add("sel");
+        btn.addEventListener("click", function () {
+          if (q.multi) {
+            var list = multiPicked[q.key] || (multiPicked[q.key] = []), at = list.indexOf(v);
+            if (at > -1) { list.splice(at, 1); btn.classList.remove("sel"); } else { list.push(v); btn.classList.add("sel"); }
+            nextBtn.disabled = list.length === 0;
+            return;
+          }
+          step.querySelectorAll(".choice").forEach(function (b) { b.classList.remove("sel"); });
+          btn.classList.add("sel");
+          save(q.key, v);
+          setTimeout(advance, 180);
+        });
+      });
+      if (q.multi) {
+        nextBtn.disabled = multiPicked[q.key].length === 0;
+        nextBtn.addEventListener("click", function () { save(q.key, (multiPicked[q.key] || []).slice()); advance(); });
+      }
+    });
+
+    // GHL: post these answers + contact to the GHL form, then show the calendar.
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $("[data-err]");
+      var fn = f.first_name.value.trim(), em = f.email.value.trim(), ph = f.phone.value.trim();
+      if (!fn) { err.textContent = "Please add your first name."; return; }
+      if (!KIS.validEmail(em)) { err.textContent = "Please add a valid email."; return; }
+      if (ph.replace(/\D/g, "").length < 7) { err.textContent = "Please add a mobile number for reminders."; return; }
+      err.textContent = "";
+      lead.first_name = fn; lead.email = em; lead.phone = ph;
+      KIS.set({ lead: lead });
+      // GHL: post the form here (starts the booking-abandon emails if no booking follows).
+      KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
+      go(idx.calendar);
+    });
+
+    // GHL: swap this for the Back-Office Breakdown calendar embed (3-day booking window), redirect to /confirmed/.
+    KIS.mountCalendar($("[data-cal]"), {
+      confirmBtn: $("[data-confirm]"),
+      onConfirm: function (slot, tz) {
+        lead.booking = { start: slot.toISOString(), tz: tz };
+        KIS.set({ lead: lead });
+        KIS.track("Schedule", { start: lead.booking.start });
+        KIS.go("../confirmed/");
+      }
+    });
+
+    show(idx.intro, true);
+    return root;
+  };
+})();

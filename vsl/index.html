@@ -13,13 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script src="../assets/js/funnel.js"></script>
+<script src="../assets/js/calendar.js"></script>
+<script src="../assets/js/apply.js"></script>
 </head>
 <body class="glow">
 
 <header class="top">
   <div class="wrap wrap-wide">
     <a class="brand" href="./"><img src="../assets/img/kis-mark-white.png" alt=""><span>KIS OS</span></a>
-    <a class="btn top-cta" href="../book/" data-keep>Book a call</a>
+    <a class="btn top-cta" href="#apply" data-apply>Book a call</a>
   </div>
 </header>
 
@@ -46,7 +48,7 @@
     <div class="wrap">
       <p class="lede">KIS OS installs the connected journey from demand through sales, onboarding, Trainerize delivery, team execution, retention, KIS Rx, and leadership visibility so more clients do not require more founder coordination.</p>
       <div class="cta-row" data-sticky-anchor>
-        <a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a>
+        <a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a>
         <a class="btn ghost block" href="#life-after">See life after KIS OS</a>
       </div>
       <div class="checks"><span>More capacity</span><span>More client value</span><span>More team ownership</span><span>One leadership view</span></div>
@@ -116,7 +118,7 @@
         <div><span><strong>Test and launch.</strong> Critical handoffs are tested, ownership is confirmed, and the system moves into use.</span></div>
         <div><span><strong>Operate and grow.</strong> The team owns defined work, the Command Center surfaces exceptions, and the founder leads the next stage.</span></div>
       </div>
-      <div class="cta-row"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a></div>
+      <div class="cta-row"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a></div>
     </div>
   </section>
 
@@ -217,7 +219,7 @@
         <div class="tile"><div class="k">KIS OS</div><ul class="list"><li><strong>One diagnostic</strong></li><li><strong>One documented implementation plan</strong></li><li><strong>One accountable team</strong></li><li><strong>One connected journey</strong></li><li><strong>One testing process</strong></li><li><strong>One launch</strong></li><li><strong>One adoption process</strong></li><li><strong>One leadership operating view</strong></li></ul></div>
       </div>
       <p class="lede">The value is not the number of features. It is that one accountable team makes the important systems work together.</p>
-      <div class="cta-row"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a></div>
+      <div class="cta-row"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a></div>
     </div>
   </section>
 
@@ -261,7 +263,7 @@
         <div class="tile"><div class="k">Capacity</div><p>We begin the KIS OS installations right away each month/quarter so every build receives architecture, implementation, testing, launch, and adoption attention.</p></div>
         <div class="tile"><div class="k">Event-based urgency</div><p>Before increasing ad spend, hiring another team member, launching another offer, or introducing KIS Rx, make sure the current business can carry the opportunity.</p><p style="margin-top:10px">If you need KIS OS operating before a specific growth event, bring the date to your Back-Office Breakdown. KIS will say whether the window is realistic.</p></div>
       </div>
-      <div class="cta-row"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a></div>
+      <div class="cta-row"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a></div>
     </div>
   </section>
 
@@ -272,7 +274,7 @@
       <p class="lede">Your Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need to prioritize, so we can build it for you. If it works, you keep it.</p>
       <ul class="list"><li><strong>How your business runs today, from first lead to delivery</strong></li><li><strong>Where leads and clients fall through, and what that costs you</strong></li><li><strong>Where you want the business in six months</strong></li><li><strong>What to keep as it is, and what to fix first</strong></li><li><strong>Whether KIS OS fits. If it doesn&#x27;t, we&#x27;ll say so.</strong></li></ul>
       <p class="small" style="margin-top:16px">About 45 minutes on Zoom.</p>
-      <div class="cta-row"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a></div>
+      <div class="cta-row"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a></div>
     </div>
   </section>
 
@@ -292,8 +294,15 @@
       <p class="lede">Keep stitching the business together one tool, hire, and workaround at a time, and the founder remains the ceiling.</p>
       <p class="lede">Install one connected KIS operating system, and the team can move the work while you lead the health brand it is becoming.</p>
       <p class="lede"><strong class="w">You are not trying to become a better operator of chaos. You are becoming the leader of a health brand built to grow beyond your personal capacity.</strong></p>
-      <div class="cta-row"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a><a class="btn ghost block" href="#vsl">Watch the video again</a></div>
+      <div class="cta-row"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a><a class="btn ghost block" href="#vsl">Watch the video again</a></div>
       <p class="cta-note">Find the constraint. Map the sequence. Install the operating system. Lead the next stage.</p>
+    </div>
+  </section>
+
+  <!-- The application runs inline here (assets/js/apply.js); every Book button opens it. -->
+  <section class="section apply-section" id="apply">
+    <div class="wrap">
+      <div id="applyBox"></div>
     </div>
   </section>
 </main>
@@ -307,7 +316,7 @@
   </div>
 </footer>
 
-<div class="sticky"><a class="btn block" href="../book/" data-keep>Book your Back-Office Breakdown</a></div>
+<div class="sticky"><a class="btn block" href="#apply" data-apply>Book your Back-Office Breakdown</a></div>
 
 <script>
 (function () {
@@ -334,6 +343,20 @@
       KIS.track("StoryPlay", { id: b.getAttribute("data-yt") });
     });
   });
+
+  // Inline application: Book buttons scroll here and start it; no page change until the booking is confirmed.
+  var section = document.getElementById("apply");
+  var app = KIS.mountApply(document.getElementById("applyBox"), {
+    titleTag: "h2", videoHref: "#vsl", scrollTarget: section,
+    onVideo: function () { document.getElementById("vsl").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+  document.querySelectorAll("[data-apply]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); app.start(); });
+  });
+  if (location.hash === "#apply") app.start();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle("applying", es[0].isIntersecting); }, { rootMargin: "0px 0px -30% 0px" }).observe(section);
+  }
 
   document.querySelectorAll(".tabs-ui button").forEach(function (t) {
     t.addEventListener("click", function () {
