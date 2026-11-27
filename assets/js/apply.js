@@ -72,7 +72,7 @@
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
       '<div class="field"><label for="ap-ph">Mobile</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
-      '<div class="field"><label for="ap-pe">Partner or co-founder joining? Their email (optional)</label><input id="ap-pe" name="partner_email" type="email" autocomplete="off" inputmode="email"></div>' +
+      '<div class="field"><label for="ap-pe">Partner or co-founder joining? Their email (optional)</label><input id="ap-pe" name="partner_email" type="email" autocomplete="off" inputmode="email"><p class="consent" style="margin-top:6px">We only use this to send them the invite for this call.</p></div>' +
       '<label class="consent consent-check"><input type="checkbox" name="sms_ok"> <span>I agree Keep It Simple (KIS) may call and text me at this number about my Back-Office Breakdown and KIS OS, including with automated technology. Consent is not a condition of purchase. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>' +
       '<p class="consent">We email your invite and call details either way. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></p>' +
       '<div class="err" role="alert" data-err></div>' +
