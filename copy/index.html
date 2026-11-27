@@ -33,7 +33,7 @@
     <div class="wrap">
       <p class="eyebrow">Draft v1</p>
       <h1>VSL script and emails.</h1>
-      <p class="lede">The script for the video on the VSL page, with timestamps, plus the nurture, booking confirmation and quiz follow-up emails. Gold brackets are placeholders.</p>
+      <p class="lede">The script for the video on the VSL page, with timestamps, plus the nurture, booking confirmation and no-show follow-up emails. Gold brackets are placeholders.</p>
       <div class="tabs"><a class="btn ghost" href="#vsl">VSL script</a><a class="btn ghost" href="#emails">Emails</a></div>
     </div>
   </section>
@@ -113,7 +113,7 @@ You built the demand. Let us build the operating system around it.</p>
 <p>Click the button below this video and pick a time. And bring the question we started with: if ten new clients paid you next Monday, who would onboard them?</p>
 <p>Let's make the answer "the system."</p></div></section>
   <section class="section doc" id="emails"><div class="wrap"><p class="eyebrow">Emails and SMS</p><h2>Sequence A: started booking, no call booked yet</h2>
-<p>The VSL page is ungated (2026-10-30), so the first email capture is the contact step of the booking quiz. Trigger: booking-quiz contact form submitted and no appointment within 30 minutes. Exit: Back-Office Breakdown booked (move to Sequence B).</p>
+<p>The VSL page is ungated (2026-10-30), so the first email capture is the contact step of the booking questions. Trigger: booking contact form submitted and no appointment within 30 minutes. Exit: Back-Office Breakdown booked (move to Sequence B).</p>
 <h3>A1. 30 minutes after the contact step, no booking</h3>
 <p><strong>Subject:</strong> You were one click from booking
 <strong>Preview:</strong> Your call time is still open</p>
@@ -246,59 +246,7 @@ Founder, Keep It Simple</p>
 <p>Josh</p>
 <h3>Internal: new-booking alert and speed to lead</h3>
 <p>Not sent to the lead. On every new Back-Office Breakdown booking, text the sales team (by text, not email) with the name, call time and the booking answers (business, location, monthly revenue, tools, why now, ready to invest in 30 days, what has to be there). The sales team calls every new booking within 15 minutes during working hours (about 9 AM to 7 PM ET). Leads who answer "Not in the next 30 days" are still booked; the alert flags them.</p>
-<p>Also fix in GHL: the existing post-booking text's name field is blank today ("come through for .").</p>
-<hr />
-<h2>Sequence C: Founder Bottleneck Test follow-up</h2>
-<p>The quiz is a standalone test (2026-10-30): results show on screen with no gate, and email is optional ("Send me my results"). Trigger: that optional form. One email per archetype, sent immediately, carrying their score and biggest bottleneck (<code>{{contact.quiz_score}}</code>, <code>{{contact.quiz_bottleneck}}</code>, <code>{{contact.quiz_tip}}</code> as GHL custom fields). Then qualified contacts ($5K+ a month, the booking floor since 2026-11-26) join Sequence A from A2; under-$5K contacts get tagged <code>kis-quiz-not-yet</code> and nothing else.</p>
-<h3>C1. The Switchboard Operator (score 76 to 100)</h3>
-<p><strong>Subject:</strong> Your score: {{contact.quiz_score}}/100, The Switchboard Operator
-<strong>Preview:</strong> Every handoff plugs in through you</p>
-<p>{{contact.first_name}},</p>
-<p>Here's your Founder Bottleneck result: {{contact.quiz_score}} out of 100. The Switchboard Operator.</p>
-<p>Sales, onboarding, coach questions, follow-up: right now you're the one connecting the calls. That makes you the operating system. It's not a people problem. It's a systems problem.</p>
-<p>Your biggest bottleneck: {{contact.quiz_bottleneck}}.
-Try this week: {{contact.quiz_tip}}</p>
-<p>Want the switchboard gone? Book a Back-Office Breakdown and we'll map what to install first: <span class="ph-tag">[BOOK_URL]</span></p>
-<p>Josh</p>
-<h3>C2. The Duct-Tape Engineer (score 51 to 75)</h3>
-<p><strong>Subject:</strong> Your score: {{contact.quiz_score}}/100, The Duct-Tape Engineer
-<strong>Preview:</strong> Clever workarounds, holding it all together</p>
-<p>{{contact.first_name}},</p>
-<p>Your Founder Bottleneck result: {{contact.quiz_score}} out of 100. The Duct-Tape Engineer.</p>
-<p>You've built a lot, and it mostly works, as long as you're there to patch the gaps between the tools. More clients means more tape.</p>
-<p>Your biggest bottleneck: {{contact.quiz_bottleneck}}.
-Try this week: {{contact.quiz_tip}}</p>
-<p>You probably don't need to start over. Keep what works, connect it, improve it, migrate what doesn't. See how: <span class="ph-tag">[BOOK_URL]</span></p>
-<p>Josh</p>
-<h3>C3. The Air Traffic Controller (score 26 to 50)</h3>
-<p><strong>Subject:</strong> Your score: {{contact.quiz_score}}/100, The Air Traffic Controller
-<strong>Preview:</strong> Systems exist. Everything still lands on your radar.</p>
-<p>{{contact.first_name}},</p>
-<p>Your Founder Bottleneck result: {{contact.quiz_score}} out of 100. The Air Traffic Controller.</p>
-<p>A lot already runs on its own. But the exceptions route to you, so you're not doing every job, you're watching every job.</p>
-<p>Your biggest bottleneck: {{contact.quiz_bottleneck}}.
-Try this week: {{contact.quiz_tip}}</p>
-<p>Here's how KIS OS takes the exceptions off your radar: <span class="ph-tag">[VSL_URL]</span></p>
-<p>Josh</p>
-<h3>C4. The Architect (score 0 to 25)</h3>
-<p><strong>Subject:</strong> Your score: {{contact.quiz_score}}/100, The Architect
-<strong>Preview:</strong> Your business runs on systems, not on you</p>
-<p>{{contact.first_name}},</p>
-<p>Your Founder Bottleneck result: {{contact.quiz_score}} out of 100. The Architect. Most of your client journey moves without you in the middle. Nice work.</p>
-<p>Your next ceiling is visibility: what moved, what is stuck, who owns it next, and what needs your decision.</p>
-<p>Watch how the KIS OS Command Center handles that: <span class="ph-tag">[VSL_URL]</span></p>
-<p>Josh</p>
-<h3>C5. Under $5K a month (any archetype)</h3>
-<p>Send in place of C1 to C4 when the revenue answer is under $5K.</p>
-<p><strong>Subject:</strong> Your score: {{contact.quiz_score}}/100
-<strong>Preview:</strong> Plus the one fix worth doing now</p>
-<p>{{contact.first_name}},</p>
-<p>Your Founder Bottleneck result: {{contact.quiz_score}} out of 100, {{contact.quiz_archetype}}.</p>
-<p>Your biggest bottleneck: {{contact.quiz_bottleneck}}.
-Try this week: {{contact.quiz_tip}}</p>
-<p>Honest note: KIS OS is built for coaches who already have a proven offer and clients coming in, so it's probably not your next step yet. Fix the bottleneck above, build steady demand, and the rest gets easier.</p>
-<p>Josh</p>
-<p>(Do not enroll C5 contacts in Sequence A. Tag <code>kis-quiz-not-yet</code>.)</p></div></section>
+<p>Also fix in GHL: the existing post-booking text's name field is blank today ("come through for .").</p></div></section>
 </main>
 <footer class="foot"><div class="wrap"><div class="spec">Draft for review. Not final copy.</div></div></footer>
 </body>

@@ -158,7 +158,7 @@ html { background: var(--bg); }
 /* Gate: content hidden until opt-in */
 .locked [data-after-optin] { display: none; }
 
-/* Quiz */
+/* Question steps (book page) */
 .progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 30px; }
 .progress i { display: block; height: 100%; width: 0; background: var(--mint); transition: width 0.3s ease; }
 .q { display: none; }
@@ -271,7 +271,7 @@ html { background: var(--bg); }
 .tabpanel h3 { margin-bottom: 6px; }
 .foot-logo { width: 200px; margin-bottom: 8px; }
 
-/* Founder Bottleneck Test */
+/* Step and choice motion (was the Founder Bottleneck Test; quiz removed 2026-11-26, rules kept because the book page reuses some) */
 .intro { text-align: left; }
 .intro-badge { font-size: 44px; width: 76px; height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--line-strong); margin-bottom: 22px; box-shadow: 0 0 40px rgba(0, 206, 107, 0.18); }
 .intro-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; margin-top: 14px; font-size: 14px; color: var(--muted); }
@@ -361,7 +361,7 @@ input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border-radius
 .booked { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 16px; border-radius: 12px; background: rgba(0, 206, 107, 0.08); border: 1px solid var(--mint); color: var(--text); font-weight: 600; }
 .booked::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(0, 206, 107, 0.2); }
 
-/* Booking popup (quiz result) */
+/* Booking popup (unused since the quiz was removed 2026-11-26) */
 .sheet { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
 .sheet[hidden] { display: none; }
 .sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.25s ease; }

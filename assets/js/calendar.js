@@ -1,4 +1,4 @@
-/* Back-Office Breakdown calendar, shared by the book page and the quiz-result popup.
+/* Back-Office Breakdown calendar, used by the book page.
    Bookable only for the next 3 days (tomorrow onward), times in the visitor's zone.
    GHL: the real calendar supplies these slots; this mirrors its 3-day window. */
 (function () {

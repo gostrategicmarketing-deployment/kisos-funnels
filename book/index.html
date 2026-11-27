@@ -190,7 +190,7 @@
     if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
     return null;
   }
-  // First unanswered question; quiz-funnel leads skip what they already told us.
+  // First unanswered question (answers kept in sessionStorage are skipped).
   function next() {
     for (var q = 0; q < QUESTIONS.length; q++) {
       var r = dqReason();
