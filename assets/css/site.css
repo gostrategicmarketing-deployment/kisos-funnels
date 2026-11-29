@@ -397,3 +397,6 @@ textarea:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 .apply .q { padding-top: 22px; }
 .apply-section { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(0, 206, 107, 0.05), transparent 320px); scroll-margin-top: 0; min-height: 70vh; }
 body.applying .sticky { transform: translateY(110%); }
+.list.steps { counter-reset: step; }
+.list.steps li::before { counter-increment: step; content: counter(step); width: 22px; height: 22px; top: 14px; left: 0; display: grid; place-items: center; font: 700 12px/1 "Space Grotesk", sans-serif; color: #090909; box-shadow: none; }
+.booked[hidden] { display: none; }
