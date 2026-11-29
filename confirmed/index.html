@@ -54,7 +54,7 @@
     <div class="wrap">
       <p class="eyebrow">What happens next</p>
       <ol class="list steps">
-        <li><strong>Check your phone.</strong> We just sent you a text. Reply to it, one line is plenty. It confirms your time and gives us a head start.</li>
+        <li id="stepText" hidden><strong>Check your phone.</strong> We just sent you a text. Reply to it, one line is plenty. It confirms your time and gives us a head start.</li>
         <li><strong>Check your email.</strong> Your confirmation and Zoom link are there. Not seeing it? Check promotions or spam.</li>
         <li><strong>Mark your calendar.</strong> It's a Zoom video call, about 45 minutes. Be somewhere you can share your screen.</li>
         <li><strong>Bring one list.</strong> What happens when a new client pays you, step by step, who does each step, and which tool it's in. Messy is fine. That list is where we start.</li>
@@ -119,7 +119,8 @@
 
 <script>
 (function () {
-  var bk = (KIS.get("lead") || {}).booking;
+  var lead = KIS.get("lead") || {}, bk = lead.booking;
+  if (lead.sms_ok) document.getElementById("stepText").hidden = false;
   if (bk) {
     var s = new Date(bk.start), el = document.getElementById("booked");
     el.textContent = s.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }) + " at " + s.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) + (bk.tz ? " (" + bk.tz + ")" : "");
