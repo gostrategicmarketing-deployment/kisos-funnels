@@ -134,7 +134,7 @@
       KIS.track("StoryPlay", { id: b.getAttribute("data-yt") });
     });
   });
-  KIS.track((KIS.get("lead") || {}).fit === "review" ? "ReviewBooked" : "CallBooked");
+  KIS.track("CallBooked");
   document.getElementById("addCal").addEventListener("click", function (e) { e.preventDefault(); });
 })();
 </script>

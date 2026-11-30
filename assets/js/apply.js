@@ -67,7 +67,7 @@
       }
       h += '</div>';
     });
-    h += '<div class="q" data-key="contact"><h2><span data-fit-line>Good fit.</span> <span class="accent">Where do we send the invite?</span></h2>' +
+    h += '<div class="q" data-key="contact"><h2>Good fit. <span class="accent">Where do we send the invite?</span></h2>' +
       '<form class="form" novalidate style="margin-top:22px">' +
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
@@ -89,12 +89,9 @@
     return h;
   }
 
-  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget, extraQuestions, reviewFloor }
+  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget, extraQuestions }
      extraQuestions (optional): more questions, same shape as QUESTIONS, asked after the standard ones.
-     A question with optional: true gets a "Skip this one" button (saved as "skipped").
-     reviewFloor (optional, 11-30 call): under the revenue floor is not turned away. The lead books anyway,
-     saved as lead.fit = "review" (Rich's second calendar, tagged likely not a fit), and fires review events
-     only, so Meta learns from fit leads alone. Without it, under the floor gets the "not yet" answer as before. */
+     A question with optional: true gets a "Skip this one" button (saved as "skipped"). */
   KIS.mountApply = function (root, opts) {
     opts = opts || {};
     var qs = QUESTIONS.concat(opts.extraQuestions || []);
@@ -132,11 +129,8 @@
     function dqReason() {
       if (["in_person", "vendor", "other"].indexOf(lead.business) > -1) return "business";
       if (lead.location === "other") return "location";
-      if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR && !opts.reviewFloor) return "size";
+      if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
       return null;
-    }
-    function fit() {
-      return opts.reviewFloor && lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR ? "review" : "fit";
     }
     // Next unanswered question; answers already in sessionStorage are skipped.
     function next() {
@@ -150,8 +144,6 @@
         }
         if (lead[KEYS[q]] == null) return idx[KEYS[q]];
       }
-      lead.fit = fit(); KIS.set({ lead: lead });
-      $("[data-fit-line]").textContent = lead.fit === "review" ? "Thanks." : "Good fit.";
       return idx.contact;
     }
     function advance() { go(next()); }
@@ -226,8 +218,7 @@
       lead.first_name = fn; lead.email = em; lead.phone = ph; lead.partner_email = pe; lead.sms_ok = f.sms_ok.checked;
       KIS.set({ lead: lead });
       // GHL: post the form here (starts the booking-abandon emails if no booking follows).
-      // GHL: tag kis-review and route to Rich's second calendar when lead.fit is "review" (no Meta events from that path).
-      KIS.track(lead.fit === "review" ? "ReviewLead" : "QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
+      KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
       go(idx.calendar);
     });
 
@@ -237,7 +228,7 @@
       onConfirm: function (slot, tz) {
         lead.booking = { start: slot.toISOString(), tz: tz };
         KIS.set({ lead: lead });
-        KIS.track(lead.fit === "review" ? "ScheduleReview" : "Schedule", { start: lead.booking.start });
+        KIS.track("Schedule", { start: lead.booking.start });
         KIS.go("../confirmed/");
       }
     });
