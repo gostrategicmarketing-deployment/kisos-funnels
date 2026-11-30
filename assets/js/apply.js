@@ -34,7 +34,6 @@
     { key: "must_have", text: true, q: "What has to be there for this to make sense for you?", hint: "A line or two is plenty.",
       placeholder: "For example: keep my coaching app, and stop chasing payments by hand." }
   ];
-  var KEYS = QUESTIONS.map(function (q) { return q.key; });
 
   var NOT_YET = {
     business: "KIS OS is built for online fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in person only, is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
@@ -52,7 +51,7 @@
       '<p class="lede">A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.</p>' +
       '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
-    QUESTIONS.forEach(function (q) {
+    o.questions.forEach(function (q) {
       h += '<div class="q" data-key="' + q.key + '"' + (q.multi ? " data-multi" : "") + (q.text ? " data-text" : "") + '>';
       h += '<h2>' + esc(q.q) + '</h2>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : "");
       if (q.text) {
@@ -64,6 +63,7 @@
           return '<button class="choice" type="button" data-v="' + op[0] + '">' + esc(op[1]) + '</button>';
         }).join("") + '</div>';
         if (q.multi) h += '<div class="cta-row"><button class="btn block" type="button" data-next disabled>Next</button></div>';
+        if (q.optional) h += '<div class="cta-row"><button class="btn ghost block" type="button" data-skip>Skip this one</button></div>';
       }
       h += '</div>';
     });
@@ -89,11 +89,15 @@
     return h;
   }
 
-  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget } */
+  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget, extraQuestions }
+     extraQuestions (optional): more questions, same shape as QUESTIONS, asked after the standard ones.
+     A question with optional: true gets a "Skip this one" button (saved as "skipped"). */
   KIS.mountApply = function (root, opts) {
     opts = opts || {};
+    var qs = QUESTIONS.concat(opts.extraQuestions || []);
+    var KEYS = qs.map(function (q) { return q.key; });
     root.classList.add("apply");
-    root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/" });
+    root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/", questions: qs });
     var $ = function (s) { return root.querySelector(s); };
     var steps = Array.prototype.slice.call(root.querySelectorAll(".q"));
     var idx = {}; steps.forEach(function (s, n) { idx[s.getAttribute("data-key")] = n; });
@@ -165,8 +169,12 @@
     if (opts.onVideo) $("[data-video]").addEventListener("click", function (e) { e.preventDefault(); opts.onVideo(); });
 
     var multiPicked = {};
-    QUESTIONS.forEach(function (q) {
+    qs.forEach(function (q) {
       var step = steps[idx[q.key]], nextBtn = step.querySelector("[data-next]");
+      if (q.optional) step.querySelector("[data-skip]").addEventListener("click", function () {
+        step.querySelectorAll(".choice").forEach(function (b) { b.classList.remove("sel"); });
+        save(q.key, "skipped"); advance();
+      });
       if (q.text) {
         var ta = step.querySelector("textarea");
         if (lead[q.key]) ta.value = lead[q.key];
