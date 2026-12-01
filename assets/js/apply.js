@@ -48,7 +48,7 @@
     h += '<div class="q on" data-key="intro">' +
       '<p class="eyebrow">Book your Back-Office Breakdown</p>' +
       '<' + o.titleTag + '>Let\'s see if KIS OS <span class="accent">fits your business.</span></' + o.titleTag + '>' +
-      '<p class="lede">A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.</p>' +
+      '<p class="lede">' + esc(o.introLede || "A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.") + '</p>' +
       '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
     o.questions.forEach(function (q) {
@@ -58,6 +58,7 @@
         h += '<div class="field" style="margin-top:22px"><label class="sr-only" for="ap-' + q.key + '">' + esc(q.q) + '</label>' +
           '<textarea id="ap-' + q.key + '" rows="4" maxlength="600" placeholder="' + esc(q.placeholder) + '"></textarea></div>' +
           '<div class="cta-row"><button class="btn block" type="button" data-next>Next</button></div>';
+        if (q.optional) h += '<div class="cta-row"><button class="btn ghost block" type="button" data-skip>Skip this one</button></div>';
       } else {
         h += '<div class="choices">' + q.options.map(function (op) {
           return '<button class="choice" type="button" data-v="' + op[0] + '">' + esc(op[1]) + '</button>';
@@ -67,7 +68,7 @@
       }
       h += '</div>';
     });
-    h += '<div class="q" data-key="contact"><h2>Good fit. <span class="accent">Where do we send the invite?</span></h2>' +
+    h += '<div class="q" data-key="contact"><h2>' + (o.contactLead ? esc(o.contactLead) : "Good fit.") + ' <span class="accent">Where do we send the invite?</span></h2>' +
       '<form class="form" novalidate style="margin-top:22px">' +
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
@@ -89,15 +90,23 @@
     return h;
   }
 
-  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget, extraQuestions }
+  /* opts: { titleTag: "h1" | "h2", videoHref, onVideo, scrollTarget, extraQuestions,
+             questions, dq, notYet, route, introLede, contactLead }
+     questions (optional): replaces the standard QUESTIONS (Avatar B page, 2026-11-30).
+     dq(lead) (optional): returns a not-yet reason key or null; replaces the standard rule. notYet: texts for those keys.
+     route(lead) (optional): "main" or "review". Review leads still book (GHL: Rich's second calendar, tagged
+       likely not a fit) but fire ReviewLead / ReviewSchedule instead of QualifiedLead / Schedule, so the pixel
+       only learns from qualified bookings. Without route, every lead is "main" (unchanged behaviour).
      extraQuestions (optional): more questions, same shape as QUESTIONS, asked after the standard ones.
      A question with optional: true gets a "Skip this one" button (saved as "skipped"). */
   KIS.mountApply = function (root, opts) {
     opts = opts || {};
-    var qs = QUESTIONS.concat(opts.extraQuestions || []);
+    var qs = (opts.questions || QUESTIONS).concat(opts.extraQuestions || []);
+    var notYet = opts.notYet || NOT_YET;
+    var routeOf = function () { return opts.route ? opts.route(lead) : "main"; };
     var KEYS = qs.map(function (q) { return q.key; });
     root.classList.add("apply");
-    root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/", questions: qs });
+    root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/", questions: qs, introLede: opts.introLede, contactLead: opts.contactLead });
     var $ = function (s) { return root.querySelector(s); };
     var steps = Array.prototype.slice.call(root.querySelectorAll(".q"));
     var idx = {}; steps.forEach(function (s, n) { idx[s.getAttribute("data-key")] = n; });
@@ -127,6 +136,7 @@
     }
     function go(n) { hist.push(i); show(n); }
     function dqReason() {
+      if (opts.dq) return opts.dq(lead);
       if (["in_person", "vendor", "other"].indexOf(lead.business) > -1) return "business";
       if (lead.location === "other") return "location";
       if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
@@ -139,7 +149,7 @@
         if (r) {
           lead.dq = r; KIS.set({ lead: lead });
           KIS.track("DisqualifiedLead", { reason: r, business: lead.business, location: lead.location, revenue: lead.revenue });
-          $("[data-why]").textContent = (lead.first_name ? "Thanks, " + lead.first_name + ". " : "Thanks. ") + NOT_YET[r];
+          $("[data-why]").textContent = (lead.first_name ? "Thanks, " + lead.first_name + ". " : "Thanks. ") + notYet[r];
           return idx.notyet;
         }
         if (lead[KEYS[q]] == null) return idx[KEYS[q]];
@@ -218,7 +228,9 @@
       lead.first_name = fn; lead.email = em; lead.phone = ph; lead.partner_email = pe; lead.sms_ok = f.sms_ok.checked;
       KIS.set({ lead: lead });
       // GHL: post the form here (starts the booking-abandon emails if no booking follows).
-      KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest });
+      lead.route = routeOf(); KIS.set({ lead: lead });
+      // GHL: main route -> Back-Office Breakdown calendar; review route -> Rich's second calendar, tag likely-not-a-fit.
+      KIS.track(lead.route === "review" ? "ReviewLead" : "QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest, path: lead.path });
       go(idx.calendar);
     });
 
@@ -228,7 +240,7 @@
       onConfirm: function (slot, tz) {
         lead.booking = { start: slot.toISOString(), tz: tz };
         KIS.set({ lead: lead });
-        KIS.track("Schedule", { start: lead.booking.start });
+        KIS.track(lead.route === "review" ? "ReviewSchedule" : "Schedule", { start: lead.booking.start });
         KIS.go("../confirmed/");
       }
     });
