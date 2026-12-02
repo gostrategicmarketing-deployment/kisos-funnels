@@ -10,6 +10,16 @@
   // Change this one number to move the qualify / not-yet line on both funnels.
   KIS.ICP_FLOOR = 5000;
 
+  // Real HighLevel booking calendars (KIS sub-account), both hosted by Rich (2026-12-02).
+  // main: "KIS OS Priority Map" (the existing calendar). review: "KIS OS Back-Office Breakdown",
+  // a duplicate of it for leads who miss a fit check. The review calendar has no Meta pixel, no CAPI
+  // workflow, and redirects to ../booked/, which fires nothing. Its own workflow tags the contact
+  // kis-likely-not-a-fit and adds a note for Rich.
+  KIS.CAL = {
+    main: "https://link.kiscrm.com/widget/bookings/kis-os-priority-map",
+    review: "https://link.kiscrm.com/widget/bookings/kis-os-back-office-breakdown"
+  };
+
   var TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
   var STORE = "kis_funnel";
 

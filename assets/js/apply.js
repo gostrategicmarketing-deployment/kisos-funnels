@@ -36,10 +36,19 @@
   ];
 
   var NOT_YET = {
-    business: "KIS OS is built for online fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in person only, is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
+    business: "KIS OS is built for fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
     location: "Right now KIS OS works with coaches in the US and Canada, so we can't take your call yet.",
     size: "KIS OS is built for coaches who already have a proven offer and clients coming in. Under about $5K a month or 10 clients, the system isn't your bottleneck yet."
   };
+
+  // Standard fit rule (2026-12-02, from the 11-30 two-calendar plan): passes the hard stops but is in
+  // person only, under about $5K a month or 10 clients, or can't invest in the next 30 days -> review calendar.
+  function defaultRoute(l) {
+    if (l.business === "in_person") return "review";
+    if (l.revenue != null && Number(l.revenue) < KIS.ICP_FLOOR) return "review";
+    if (l.invest === "no") return "review";
+    return "main";
+  }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -68,7 +77,7 @@
       }
       h += '</div>';
     });
-    h += '<div class="q" data-key="contact"><h2>' + (o.contactLead ? esc(o.contactLead) : "Good fit.") + ' <span class="accent">Where do we send the invite?</span></h2>' +
+    h += '<div class="q" data-key="contact"><h2><span data-contact-lead>' + (o.contactLead ? esc(o.contactLead) : "Good fit.") + '</span> <span class="accent">Where do we send the invite?</span></h2>' +
       '<form class="form" novalidate style="margin-top:22px">' +
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
@@ -80,7 +89,7 @@
       '<button class="btn block" type="submit">Next: pick a time</button>' +
       '</form></div>';
     h += '<div class="q" data-key="calendar"><h2>Pick a time, <span class="accent" data-first-name>friend</span>.</h2>' +
-      '<div data-cal></div><div class="cta-row"><button class="btn block" type="button" data-confirm disabled>Pick a time above</button></div></div>';
+      '<div class="cal-embed" data-cal></div></div>';
     h += '<div class="q" data-key="notyet"><p class="eyebrow">An honest answer</p>' +
       '<h2>KIS OS probably isn\'t your <span class="accent">next step yet.</span></h2>' +
       '<p class="lede" data-why></p>' +
@@ -94,16 +103,17 @@
              questions, dq, notYet, route, introLede, contactLead }
      questions (optional): replaces the standard QUESTIONS (Avatar B page, 2026-11-30).
      dq(lead) (optional): returns a not-yet reason key or null; replaces the standard rule. notYet: texts for those keys.
-     route(lead) (optional): "main" or "review". Review leads still book (GHL: Rich's second calendar, tagged
-       likely not a fit) but fire ReviewLead / ReviewSchedule instead of QualifiedLead / Schedule, so the pixel
-       only learns from qualified bookings. Without route, every lead is "main" (unchanged behaviour).
+     route(lead) (optional): "main" or "review". Review leads still book with Rich, on the second calendar
+       (KIS.CAL.review, tagged kis-likely-not-a-fit in HighLevel) and fire NO event of any kind, so the pixel
+       and CAPI only learn from qualified bookings. Without route, the standard rule below applies
+       (defaultRoute: in person only, under $5K or 10 clients, or not investing in 30 days = review).
      extraQuestions (optional): more questions, same shape as QUESTIONS, asked after the standard ones.
      A question with optional: true gets a "Skip this one" button (saved as "skipped"). */
   KIS.mountApply = function (root, opts) {
     opts = opts || {};
     var qs = (opts.questions || QUESTIONS).concat(opts.extraQuestions || []);
     var notYet = opts.notYet || NOT_YET;
-    var routeOf = function () { return opts.route ? opts.route(lead) : "main"; };
+    var routeOf = function () { return opts.route ? opts.route(lead) : defaultRoute(lead); };
     var KEYS = qs.map(function (q) { return q.key; });
     root.classList.add("apply");
     root.innerHTML = markup({ titleTag: opts.titleTag || "h2", videoHref: opts.videoHref || "../vsl/", questions: qs, introLede: opts.introLede, contactLead: opts.contactLead });
@@ -131,15 +141,18 @@
       root.classList.toggle("started", key !== "intro");
       back.hidden = hist.length === 0 || key === "notyet" || hist[hist.length - 1] === idx.intro;
       count.textContent = label(key);
+      if (key === "contact" && !opts.contactLead) $("[data-contact-lead]").textContent = routeOf() === "review" ? "Thanks." : "Good fit.";
+      if (key === "calendar") embedCalendar();
       root.querySelectorAll("[data-first-name]").forEach(function (el) { if (lead.first_name) el.textContent = lead.first_name; });
       if (!noScroll) scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function go(n) { hist.push(i); show(n); }
     function dqReason() {
       if (opts.dq) return opts.dq(lead);
-      if (["in_person", "vendor", "other"].indexOf(lead.business) > -1) return "business";
+      // Hard stops only (2026-12-02): not a coaching business, agencies and vendors, outside the US and Canada.
+      // In person only and under the $5K floor no longer stop the lead: they book on the review calendar.
+      if (["vendor", "other"].indexOf(lead.business) > -1) return "business";
       if (lead.location === "other") return "location";
-      if (lead.revenue != null && Number(lead.revenue) < KIS.ICP_FLOOR) return "size";
       return null;
     }
     // Next unanswered question; answers already in sessionStorage are skipped.
@@ -227,23 +240,36 @@
       err.textContent = "";
       lead.first_name = fn; lead.email = em; lead.phone = ph; lead.partner_email = pe; lead.sms_ok = f.sms_ok.checked;
       KIS.set({ lead: lead });
-      // GHL: post the form here (starts the booking-abandon emails if no booking follows).
       lead.route = routeOf(); KIS.set({ lead: lead });
-      // GHL: main route -> Back-Office Breakdown calendar; review route -> Rich's second calendar, tag likely-not-a-fit.
-      KIS.track(lead.route === "review" ? "ReviewLead" : "QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest, path: lead.path });
+      // Review route: no event at all (no pixel call, nothing for CAPI to pick up). Main route only.
+      if (lead.route !== "review") KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest, path: lead.path });
       go(idx.calendar);
     });
 
-    // GHL: swap this for the Back-Office Breakdown calendar embed (3-day booking window), redirect to /confirmed/.
-    KIS.mountCalendar($("[data-cal]"), {
-      confirmBtn: $("[data-confirm]"),
-      onConfirm: function (slot, tz) {
-        lead.booking = { start: slot.toISOString(), tz: tz };
-        KIS.set({ lead: lead });
-        KIS.track(lead.route === "review" ? "ReviewSchedule" : "Schedule", { start: lead.booking.start });
-        KIS.go("../confirmed/");
+    // The real HighLevel calendar for this lead's route, prefilled with the contact step.
+    // The booking itself happens inside the HighLevel widget; its own settings decide the redirect
+    // (review calendar -> ../booked/, no events).
+    var embedded = null;
+    function embedCalendar() {
+      var route = lead.route || routeOf();
+      if (embedded === route) return;
+      embedded = route;
+      var u = new URL(KIS.CAL[route] || KIS.CAL.main);
+      var parts = String(lead.first_name || "").trim().split(/\s+/);
+      if (parts[0]) u.searchParams.set("first_name", parts[0]);
+      if (parts.length > 1) u.searchParams.set("last_name", parts.slice(1).join(" "));
+      if (lead.email) u.searchParams.set("email", lead.email);
+      if (lead.phone) u.searchParams.set("phone", lead.phone);
+      var t = KIS.get("tracking") || {};
+      Object.keys(t).forEach(function (k) { u.searchParams.set(k, t[k]); });
+      var id = "kis-cal-" + route + "-" + Date.now();
+      $("[data-cal]").innerHTML = '<iframe src="' + esc(u.toString()) + '" id="' + id + '" title="Pick a time for your Back-Office Breakdown" style="width:100%;border:none;overflow:hidden;min-height:720px" scrolling="no" allow="payment"></iframe>';
+      if (!document.querySelector('script[src*="form_embed.js"]')) {
+        var sc = document.createElement("script");
+        sc.src = "https://link.kiscrm.com/js/form_embed.js"; sc.async = true;
+        document.body.appendChild(sc);
       }
-    });
+    }
 
     show(idx.intro, true);
     return root;

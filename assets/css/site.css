@@ -400,3 +400,7 @@ body.applying .sticky { transform: translateY(110%); }
 .list.steps { counter-reset: step; }
 .list.steps li::before { counter-increment: step; content: counter(step); width: 22px; height: 22px; top: 14px; left: 0; display: grid; place-items: center; font: 700 12px/1 "Space Grotesk", sans-serif; color: #090909; box-shadow: none; }
 .booked[hidden] { display: none; }
+
+/* Real HighLevel booking widget on the calendar step (2026-12-02). */
+.cal-embed { margin-top: 22px; background: #fff; border-radius: var(--radius); overflow: hidden; min-height: 720px; }
+.cal-embed iframe { display: block; width: 100%; }
