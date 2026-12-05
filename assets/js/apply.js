@@ -55,8 +55,8 @@
   function markup(o) {
     var h = '<div class="apply-bar"><div class="progress" aria-hidden="true"><i data-bar></i></div><span class="apply-count" data-count></span></div>';
     h += '<div class="q on" data-key="intro">' +
-      '<p class="eyebrow">Book your Back-Office Breakdown</p>' +
-      '<' + o.titleTag + '>Let\'s see if KIS OS <span class="accent">fits your business.</span></' + o.titleTag + '>' +
+      '<p class="eyebrow">Your Back-Office Breakdown</p>' +
+      '<' + o.titleTag + '>Book a <span class="accent">call.</span></' + o.titleTag + '>' +
       '<p class="lede">' + esc(o.introLede || "A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.") + '</p>' +
       '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
