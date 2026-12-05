@@ -1,5 +1,5 @@
-/* KIS OS funnels: shared behavior. No data leaves the browser in this spec build.
-   In production, swap the stubs marked GHL for the real GHL form/calendar embeds. */
+/* KIS OS funnels: shared behavior. The application is posted to HighLevel only when
+   KIS.LEAD_WEBHOOK_URL is set; the booking itself happens in the embedded HighLevel calendar. */
 (function () {
   "use strict";
 
@@ -20,7 +20,13 @@
     review: "https://link.kiscrm.com/widget/bookings/kis-os-back-office-breakdown"
   };
 
-  var TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"];
+  // HighLevel Inbound Webhook that receives the application the moment the contact step is submitted
+  // (answers, contact, ad params), so a lead who never picks a time still reaches the CRM.
+  // Blank = nothing is sent and the page works exactly as before.
+  KIS.LEAD_WEBHOOK_URL = "";
+
+  // fbc_id = Meta ad set id, h_ad_id = Meta ad id: on every Meta ad next to the five UTMs.
+  var TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "fbc_id", "h_ad_id"];
   var STORE = "kis_funnel";
 
   function read() {
@@ -77,9 +83,57 @@
 
   KIS.validEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
 
-  // GHL: replace with the real pixel/CAPI event call once the account is connected.
-  KIS.track = function (name, data) {
-    if (window.fbq) window.fbq("trackCustom", name, data || {});
+  KIS.uuid = function () {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+  };
+
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  // Hand the application to HighLevel. Fire and forget: a failed post never stops the lead from
+  // picking a time. Sent once per set of details, so re-submitting the same details sends nothing new.
+  // extra: { event_id, sms_consent_text }. Review-route leads are sent too (route: "review") with no
+  // event_id, so the workflow can file them without any Meta event.
+  KIS.postLead = function (lead, extra) {
+    var url = KIS.LEAD_WEBHOOK_URL;
+    if (!url || !lead || !lead.email || !lead.phone) return false;
+    extra = extra || {};
+    var sig = [lead.first_name, lead.email, lead.phone, lead.sms_ok ? 1 : 0, lead.route, lead.revenue, lead.invest].join("|");
+    if (KIS.get("lead_sent") === sig) return false;
+    var t = KIS.get("tracking") || {};
+    var fbc = cookie("_fbc") || (t.fbclid ? "fb.1." + Date.now() + "." + t.fbclid : "");
+    var tools = lead.tools || [];
+    var body = {
+      source: "KIS OS VSL funnel",
+      first_name: lead.first_name || "", email: lead.email, phone: lead.phone,
+      business: lead.business || "", location: lead.location || "", revenue: String(lead.revenue || ""),
+      tools: tools, tools_text: tools.join(", "), why_now: lead.why_now || "", invest: lead.invest || "",
+      must_have: lead.must_have || "", partner_email: lead.partner_email || "",
+      sms_ok: !!lead.sms_ok, sms_consent_text: lead.sms_ok ? (extra.sms_consent_text || "") : "",
+      route: lead.route || "main", path: lead.path || "",
+      utm_source: t.utm_source || "", utm_medium: t.utm_medium || "", utm_campaign: t.utm_campaign || "",
+      utm_content: t.utm_content || "", utm_term: t.utm_term || "",
+      fbclid: t.fbclid || "", gclid: t.gclid || "", fbc_id: t.fbc_id || "", h_ad_id: t.h_ad_id || "",
+      landing_page: location.pathname, page_url: location.href.split("#")[0],
+      event_id: extra.event_id || "", fbp: cookie("_fbp"), fbc: fbc,
+      user_agent: navigator.userAgent, submitted_at: new Date().toISOString()
+    };
+    try {
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true })
+        .then(function (r) { if (r.ok) KIS.set({ lead_sent: sig }); })
+        .catch(function () {});
+    } catch (e) { /* never block the calendar */ }
+    return true;
+  };
+
+  // eventId (optional) is sent as the pixel eventID so the same event from HighLevel's CAPI is counted once.
+  KIS.track = function (name, data, eventId) {
+    if (window.fbq) window.fbq("trackCustom", name, data || {}, eventId ? { eventID: eventId } : undefined);
     if (window.console) console.info("[KIS event]", name, data || {});
   };
 })();

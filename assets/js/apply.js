@@ -227,7 +227,7 @@
       }
     });
 
-    // GHL: post these answers + contact to the GHL form, then show the calendar.
+    // Contact step: save, post the application to HighLevel (KIS.postLead), then show the calendar.
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = $("[data-err]");
@@ -240,9 +240,15 @@
       err.textContent = "";
       lead.first_name = fn; lead.email = em; lead.phone = ph; lead.partner_email = pe; lead.sms_ok = f.sms_ok.checked;
       KIS.set({ lead: lead });
-      lead.route = routeOf(); KIS.set({ lead: lead });
-      // Review route: no event at all (no pixel call, nothing for CAPI to pick up). Main route only.
-      if (lead.route !== "review") KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest, path: lead.path });
+      lead.route = routeOf();
+      // Review route: no event at all (no pixel call, no event id for CAPI to pick up). Main route only.
+      var main = lead.route !== "review";
+      if (main && !lead.lead_event_id) lead.lead_event_id = KIS.uuid();
+      if (!main) lead.lead_event_id = "";
+      KIS.set({ lead: lead });
+      var consent = f.sms_ok.closest("label");
+      KIS.postLead(lead, { event_id: lead.lead_event_id, sms_consent_text: consent ? consent.textContent.replace(/\s+/g, " ").trim() : "" });
+      if (main) KIS.track("QualifiedLead", { revenue: lead.revenue, business: lead.business, location: lead.location, invest: lead.invest, path: lead.path }, lead.lead_event_id);
       go(idx.calendar);
     });
 
