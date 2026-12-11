@@ -404,3 +404,28 @@ body.applying .sticky { transform: translateY(110%); }
 /* Real HighLevel booking widget on the calendar step (2026-12-02). */
 .cal-embed { margin-top: 22px; background: #fff; border-radius: var(--radius); overflow: hidden; min-height: 720px; }
 .cal-embed iframe { display: block; width: 100%; }
+
+/* Section distinctness (2026-12-11, red team "pages blend together"): labelled sections, alternating bands,
+   one block type per job. Used by /vsl-coaches/ and /vsl-short/. */
+.section.band { background: var(--surface); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.section.band + .section { border-top: 0; }
+.sec-label { display: inline-block; color: var(--mint); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(0, 206, 107, 0.35); border-radius: 999px; padding: 5px 12px; margin: 0 0 16px; }
+.diff { color: var(--text); font-size: 18px; font-weight: 600; margin: 16px 0 0; border-left: 3px solid var(--mint); padding-left: 14px; }
+.commits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.commits li { font-size: 13px; color: var(--mint-soft); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 12px; }
+.grid-2 { display: grid; gap: 12px; margin-top: 24px; }
+@media (min-width: 620px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.section.band .tile { background: var(--bg); }
+.timeline { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: s; border-left: 2px solid rgba(0, 206, 107, 0.35); }
+.timeline li { counter-increment: s; position: relative; padding: 0 0 22px 28px; color: var(--muted); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 2px; }
+.timeline li::after { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--mint); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+.stats div { background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px 10px; text-align: center; }
+.stats b { display: block; font-family: "Space Grotesk", sans-serif; font-size: clamp(26px, 7vw, 36px); color: var(--mint); line-height: 1; }
+.stats span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+.panel { background: linear-gradient(180deg, rgba(0, 206, 107, 0.08), rgba(0, 206, 107, 0.02)); border: 1px solid rgba(0, 206, 107, 0.4); border-radius: 18px; padding: 26px 20px; }
+.panel .list li { border-color: rgba(255, 255, 255, 0.1); }
+.callouts { display: grid; gap: 8px; margin-top: 20px; }
+.callouts p { margin: 0; background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 12px 14px; color: var(--text); font-size: 15px; }
