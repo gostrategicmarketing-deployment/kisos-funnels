@@ -1,0 +1,111 @@
+/* VSL v2 (2026-12-11): every section its own colour + layout. Loaded only by /vsl-coaches/ and /vsl-short/.
+   Brand palette: #00CE6B, #000, #FFF, #062D28, #242424, #8D8D8D. */
+.v { padding: 64px 0; border: 0; position: relative; }
+@media (min-width: 900px) { .v { padding: 104px 0; } }
+.v .in { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.v .narrow { max-width: 720px; }
+.v h2 { font-size: clamp(30px, 7.4vw, 52px); line-height: 1.04; letter-spacing: -0.03em; }
+.v p { font-size: 18px; line-height: 1.55; }
+.v .lab { font: 700 13px/1 "Space Grotesk", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+.v .lab b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; letter-spacing: 0; }
+
+/* colourways */
+.v.light { background: #fff; color: #000; }
+.v.light .lab { color: #062D28; } .v.light .lab b { background: #000; color: #fff; }
+.v.light .accent { color: #00a457; }
+.v.teal { background: #062D28; color: #fff; }
+.v.teal .lab { color: #00CE6B; } .v.teal .lab b { background: #00CE6B; color: #000; }
+.v.dark { background: #000; color: #fff; }
+.v.dark .lab { color: #00CE6B; } .v.dark .lab b { background: #00CE6B; color: #000; }
+.v.green { background: #00CE6B; color: #000; }
+.v.green .lab { color: #000; } .v.green .lab b { background: #000; color: #00CE6B; }
+
+/* hero tweaks */
+.wrap .diff { border: 0; padding: 0; text-align: center; font-size: 21px; line-height: 1.4; margin: 26px auto 0; max-width: 600px; }
+.wrap .diff::before { content: ""; display: block; width: 48px; height: 3px; background: #00CE6B; margin: 0 auto 16px; }
+
+/* 1. after-sale: big numbered row on white */
+.v .row4 { display: grid; gap: 0; margin-top: 44px; counter-reset: n; }
+.v .row4 > div { counter-increment: n; border-top: 3px solid #000; padding: 18px 0 26px; }
+.v .row4 > div::before { content: "0" counter(n); display: block; font: 700 56px/1 "Space Grotesk", sans-serif; color: #00CE6B; letter-spacing: -0.04em; margin-bottom: 12px; }
+.v .row4 p { margin: 0; font-size: 19px; font-weight: 500; color: #000; }
+.v .row4 > div:last-child { border-top-color: #00CE6B; }
+.v .row4 > div:last-child p { font-weight: 700; }
+@media (min-width: 900px) { .v .row4 { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
+.v.light .note { color: #8D8D8D; font-size: 14px; margin: 10px 0 0; }
+
+/* 2. problem: split on teal */
+.v .split { display: grid; gap: 36px; align-items: center; }
+@media (min-width: 900px) { .v .split { grid-template-columns: 1.05fr 1fr; gap: 72px; } }
+.v.teal p { color: rgba(255,255,255,0.82); }
+.v .scatter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.v .scatter span { border: 1px dashed rgba(255,255,255,0.35); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: #fff; }
+.v .scatter span.me { border: 2px solid #00CE6B; color: #00CE6B; font-weight: 700; }
+.v .punch { font: 700 24px/1.25 "Space Grotesk", sans-serif; color: #fff !important; margin-top: 22px; }
+
+/* 3. what stays: 4 tall cards on black */
+.v .center { text-align: center; } .v .center p { margin-left: auto; margin-right: auto; max-width: 640px; }
+.v.dark .sub { color: #bdbdbd; }
+.v .cards4 { display: grid; gap: 14px; margin-top: 44px; }
+@media (min-width: 620px) { .v .cards4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .v .cards4 { grid-template-columns: repeat(4, 1fr); } }
+.v .cards4 > div { background: #242424; border-radius: 18px; padding: 28px 24px 30px; border-top: 4px solid #00CE6B; }
+.v .cards4 h3 { font-size: 30px; color: #00CE6B; margin-bottom: 12px; }
+.v .cards4 p { margin: 0; font-size: 17px; color: #e6e6e6; }
+
+/* 4. install: horizontal timeline on white */
+.v .tl { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 30px; position: relative; }
+.v .tl li { position: relative; padding-left: 44px; }
+.v .tl li::before { content: ""; position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: #00CE6B; box-shadow: 0 0 0 6px rgba(0,206,107,0.18); }
+.v .tl li::after { content: ""; position: absolute; left: 12px; top: 34px; bottom: -30px; width: 2px; background: #000; }
+.v .tl li:last-child::after { display: none; }
+.v .tl strong { display: block; font: 700 22px/1.2 "Space Grotesk", sans-serif; color: #000; margin-bottom: 6px; }
+.v .tl span { font-size: 17px; color: #242424; }
+@media (min-width: 900px) {
+  .v .tl { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .v .tl li { padding: 52px 0 0; }
+  .v .tl li::before { top: 0; }
+  .v .tl li::after { left: 34px; right: -28px; top: 12px; bottom: auto; width: auto; height: 2px; }
+}
+
+/* 5. proof: solid green, giant numbers */
+.v.green .head { display: grid; gap: 14px; }
+@media (min-width: 900px) { .v.green .head { grid-template-columns: 1fr 1fr; align-items: end; gap: 60px; } }
+.v.green p { color: #062D28; margin: 0; font-size: 19px; }
+.v .nums { display: grid; gap: 0; margin-top: 40px; }
+.v .nums > div { border-top: 2px solid #000; padding: 18px 0 22px; }
+.v .nums b { display: block; font: 700 clamp(64px, 16vw, 112px)/0.9 "Space Grotesk", sans-serif; letter-spacing: -0.05em; color: #000; }
+.v .nums span { display: block; font-size: 17px; font-weight: 600; color: #062D28; margin-top: 10px; max-width: 260px; }
+@media (min-width: 900px) { .v .nums { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+
+/* 6. call: split, white agenda card */
+.v .call { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 900px) { .v .call { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.v.dark .call p { color: #cfcfcf; }
+.v .facts { display: grid; gap: 10px; margin-top: 26px; }
+.v .facts div { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; color: #fff; }
+.v .facts div::before { content: ""; flex: 0 0 10px; height: 10px; margin-top: 7px; border-radius: 2px; background: #00CE6B; }
+.v .agenda { background: #fff; color: #000; border-radius: 22px; padding: 30px 26px; box-shadow: 0 30px 80px rgba(0,206,107,0.18); }
+.v .agenda h3 { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #062D28; margin-bottom: 8px; }
+.v .agenda ol { list-style: none; padding: 0; margin: 0 0 22px; counter-reset: a; }
+.v .agenda li { counter-increment: a; display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid #e5e5e5; font-size: 17px; font-weight: 500; }
+.v .agenda li::before { content: counter(a); flex: 0 0 28px; height: 28px; border-radius: 50%; background: #000; color: #00CE6B; font: 700 13px/28px "Space Grotesk", sans-serif; text-align: center; }
+
+/* 7. FAQ on white */
+.v.light .acc { border-color: #e5e5e5; }
+.v.light .acc summary { color: #000; font-size: 19px; }
+.v.light .acc p { color: #242424; font-size: 17px; }
+.v.light .acc summary::after { color: #000; }
+
+/* centre the block under the video */
+#vsl ~ * , .wrap:has(> .diff) { text-align: center; }
+.wrap:has(> .diff) .lede { font-size: 19px; max-width: 620px; margin-left: auto; margin-right: auto; }
+.wrap:has(> .diff) .cta-row { max-width: 460px; margin-left: auto; margin-right: auto; }
+.hero h1 { text-align: center; } .hero .eyebrow { text-align: center; }
+@media (min-width: 900px) { .hero h1 { font-size: 64px; } }
+@media (max-width: 899px) {
+  .v .row4 > div { display: grid; grid-template-columns: 62px 1fr; align-items: start; padding: 18px 0; }
+  .v .row4 > div::before { font-size: 40px; margin: 0; }
+  .v .nums > div { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
+  .v .nums b { font-size: 64px; } .v .nums span { margin: 0; }
+}
