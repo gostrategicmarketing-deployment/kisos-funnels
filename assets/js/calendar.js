@@ -10,7 +10,7 @@
     var logo = opts.logo || "../assets/img/kis-mark-white.png";
     root.classList.add("cal");
     root.innerHTML =
-      '<div class="cal-head"><img src="' + logo + '" alt=""><div><strong>Back-Office Breakdown</strong><span>With the KIS team &middot; Video call</span></div></div>' +
+      '<div class="cal-head"><img src="' + logo + '" alt=""><div><strong>Call with the KIS team</strong><span>With the KIS team &middot; Video call</span></div></div>' +
       '<div class="cal-month"><button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month">&lsaquo;</button><strong class="cal-title"></strong><button type="button" class="cal-nav" data-nav="1" aria-label="Next month">&rsaquo;</button></div>' +
       '<div class="cal-grid cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>' +
       '<div class="cal-grid cal-days" role="grid"></div>' +

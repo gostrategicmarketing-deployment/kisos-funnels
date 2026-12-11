@@ -55,9 +55,9 @@
   function markup(o) {
     var h = '<div class="apply-bar"><div class="progress" aria-hidden="true"><i data-bar></i></div><span class="apply-count" data-count></span></div>';
     h += '<div class="q on" data-key="intro">' +
-      '<p class="eyebrow">Your Back-Office Breakdown</p>' +
+      '<p class="eyebrow">Your call with the KIS team</p>' +
       '<' + o.titleTag + '>Book a <span class="accent">call.</span></' + o.titleTag + '>' +
-      '<p class="lede">' + esc(o.introLede || "A Back-Office Breakdown is a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.") + '</p>' +
+      '<p class="lede">' + esc(o.introLede || "It's a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.") + '</p>' +
       '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
     o.questions.forEach(function (q) {
@@ -83,7 +83,7 @@
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
       '<div class="field"><label for="ap-ph">Mobile</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
       '<div class="field"><label for="ap-pe">Partner or co-founder joining? Their email (optional)</label><input id="ap-pe" name="partner_email" type="email" autocomplete="off" inputmode="email"><p class="consent" style="margin-top:6px">We only use this to send them the invite for this call.</p></div>' +
-      '<label class="consent consent-check"><input type="checkbox" name="sms_ok"> <span>I agree Keep It Simple (KIS) may call and text me at this number about my Back-Office Breakdown and KIS OS, including with automated technology. Consent is not a condition of purchase. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>' +
+      '<label class="consent consent-check"><input type="checkbox" name="sms_ok"> <span>I agree Keep It Simple (KIS) may call and text me at this number about my call and KIS OS, including with automated technology. Consent is not a condition of purchase. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>' +
       '<p class="consent">We email your invite and call details either way. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></p>' +
       '<div class="err" role="alert" data-err></div>' +
       '<button class="btn block" type="submit">Next: pick a time</button>' +
@@ -269,7 +269,7 @@
       var t = KIS.get("tracking") || {};
       Object.keys(t).forEach(function (k) { u.searchParams.set(k, t[k]); });
       var id = "kis-cal-" + route + "-" + Date.now();
-      $("[data-cal]").innerHTML = '<iframe src="' + esc(u.toString()) + '" id="' + id + '" title="Pick a time for your Back-Office Breakdown" style="width:100%;border:none;overflow:hidden;min-height:720px" scrolling="no" allow="payment"></iframe>';
+      $("[data-cal]").innerHTML = '<iframe src="' + esc(u.toString()) + '" id="' + id + '" title="Pick a time for your call" style="width:100%;border:none;overflow:hidden;min-height:720px" scrolling="no" allow="payment"></iframe>';
       if (!document.querySelector('script[src*="form_embed.js"]')) {
         var sc = document.createElement("script");
         sc.src = "https://link.kiscrm.com/js/form_embed.js"; sc.async = true;
