@@ -1,4 +1,4 @@
-/* Back-Office Breakdown application: the booking questions, contact step and calendar.
+/* Book a call application: the booking questions, contact step and calendar.
    One component, mounted inline on the VSL page (#apply) and on /book/.
    Questions and disqualifiers: the KIS sales team's pre-call list (2026-11-26).
    Disqualified visitors get the "not yet" answer in place, no page change.
@@ -36,7 +36,7 @@
   ];
 
   var NOT_YET = {
-    business: "KIS OS is built for fitness, health and coaching businesses: it runs the leads, sales, onboarding and delivery side. If yours is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
+    business: "KIS OS is built for fitness, health and coaching businesses. If yours is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
     location: "Right now KIS OS works with coaches in the US and Canada, so we can't take your call yet.",
     size: "KIS OS is built for coaches who already have a proven offer and clients coming in. Under about $5K a month or 10 clients, the system isn't your bottleneck yet."
   };
@@ -57,7 +57,7 @@
     h += '<div class="q on" data-key="intro">' +
       '<p class="eyebrow">Your call with the KIS team</p>' +
       '<' + o.titleTag + '>Book a <span class="accent">call.</span></' + o.titleTag + '>' +
-      '<p class="lede">' + esc(o.introLede || "It's a call with the KIS team about your business, not a software demo. We learn how it runs today and what you need fixed first. A few quick questions, then pick a time.") + '</p>' +
+      '<p class="lede">' + esc(o.introLede || "It's a call with the KIS team about your business, not a software demo. We talk about where you want to take it next. A few quick questions, then pick a time.") + '</p>' +
       '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
     o.questions.forEach(function (q) {
@@ -93,7 +93,7 @@
     h += '<div class="q" data-key="notyet"><p class="eyebrow">An honest answer</p>' +
       '<h2>KIS OS probably isn\'t your <span class="accent">next step yet.</span></h2>' +
       '<p class="lede" data-why></p>' +
-      '<div class="cta-row"><a class="btn ghost block" href="' + o.videoHref + '" data-video>Watch how KIS OS works</a></div>' +
+      '<div class="cta-row"><a class="btn ghost block" href="' + o.videoHref + '" data-video>Watch the video</a></div>' +
       '<p class="cta-note">Answered something wrong? <a href="#" data-restart>Start over</a>.</p></div>';
     h += '<button class="back" type="button" data-back hidden>Back</button>';
     return h;
