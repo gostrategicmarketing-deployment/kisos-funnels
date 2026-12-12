@@ -10,54 +10,53 @@
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261211">
-<link rel="stylesheet" href="../assets/css/vsl-v2.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
+<link rel="stylesheet" href="../assets/css/vsl-v2.css?v=5">
 <style>
   /* Hero video placeholder until Josh records the shared VSL (Hook A cut). Not clickable. */
   .video-ph { cursor: default; }
   .video-ph .ph { max-width: 460px; font-size: 16px; color: var(--text); font-weight: 600; line-height: 1.45; }
   h1, h2 { text-wrap: balance; }
   /* v6 blend (2026-12-12) */
-  .hero-pitch { font: 700 clamp(26px, 4.4vw, 34px)/1.15 "Space Grotesk", sans-serif; color: #fff; margin: 26px 0 0; letter-spacing: -0.01em; }
+  .hero-pitch { font: 800 clamp(26px, 4.6vw, 36px)/1.15 "Montserrat", sans-serif; color: #fff; margin: 32px 0 0; letter-spacing: -0.03em; }
   .hero-pitch + .lede { margin-top: 12px; }
-  .v .biz { display: grid; gap: 14px; margin-top: 44px; }
+  .v .biz { display: grid; gap: 16px; margin-top: 48px; }
   @media (min-width: 900px) { .v .biz { grid-template-columns: 1fr 1fr; } }
-  .v .biz > div { background: #242424; border-radius: 18px; padding: 30px 28px 32px; border-top: 4px solid #00CE6B; }
+  .v .biz > div { background: #242424; border-radius: 14px; padding: 30px 28px 32px; border-top: 4px solid #00CE6B; }
   .v .biz h3 { font-size: 28px; color: #00CE6B; margin-bottom: 12px; }
-  .v .biz p { margin: 0; font-size: 17px; color: #e6e6e6; }
-  .v.dark .closer { font: 700 24px/1.25 "Space Grotesk", sans-serif; color: #fff; margin: 34px 0 0; text-align: center; }
+  .v .biz p { margin: 0; font-size: 17px; color: #ececec; }
+  .v.dark .closer { font: 800 clamp(20px, 4.6vw, 26px)/1.3 "Montserrat", sans-serif; color: #fff; margin: 34px 0 0; text-align: center; }
   .v.green h2 { color: #000; }
   .v.green .nums.two { }
   @media (min-width: 900px) { .v.green .nums.two { grid-template-columns: 1fr 1fr; } }
   .v.green .nums.two span { max-width: 360px; }
-  .v .quotes3 { display: grid; gap: 14px; margin-top: 30px; }
+  .v .quotes3 { display: grid; gap: 16px; margin-top: 40px; }
   @media (min-width: 900px) { .v .quotes3 { grid-template-columns: repeat(3, 1fr); } }
-  .v .quotes3 figure { margin: 0; background: #fff; border-radius: 18px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .v .quotes3 figure { margin: 0; background: #fff; border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
   .v .quotes3 blockquote { margin: 0; font-size: 17px; line-height: 1.5; color: #000; }
   .v .quotes3 figcaption { font-size: 15px; color: #062D28; } .v .quotes3 figcaption b { display: block; color: #000; }
-  .v .three { display: grid; gap: 14px; margin-top: 40px; }
+  .v .three { display: grid; gap: 16px; margin-top: 48px; }
   @media (min-width: 900px) { .v .three { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 700px) { .v .three.four { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .v .three.four { grid-template-columns: repeat(4, 1fr); } }
-  .v .three > div { background: #F2F4F3; border-radius: 18px; padding: 28px 24px 30px; border-top: 4px solid #00CE6B; }
+  .v .three > div { background: #F2F4F3; border-radius: 14px; padding: 28px 24px 30px; border-top: 4px solid #00CE6B; }
   .v .three h3 { font-size: 26px; color: #000; margin-bottom: 10px; }
   .v .three p { margin: 0; font-size: 17px; color: #242424; }
   .v.light .pull { margin: 30px 0 0; font-size: 19px; color: #242424; border-left: 4px solid #00CE6B; padding: 4px 0 4px 18px; max-width: 760px; }
-  .v.light .pull cite { display: block; font-style: normal; font-size: 15px; color: #8D8D8D; margin-top: 8px; }
+  .v.light .pull cite { display: block; font-style: normal; font-size: 15px; color: #595959; margin-top: 8px; }
   .v.teal .cards4 > div { background: #000; }
-  .v.teal .sub { color: rgba(255,255,255,0.82); }
-  @media (max-width: 619px) { .v.teal .cards4 > div { padding: 18px 22px 20px; } .v.teal .cards4 h3 { font-size: 24px; margin-bottom: 6px; } }
+    @media (max-width: 619px) { .v.teal .cards4 > div { padding: 18px 22px 20px; } .v.teal .cards4 h3 { font-size: 24px; margin-bottom: 6px; } }
 </style>
 <script src="../assets/js/funnel.js"></script>
 <script src="../assets/js/calendar.js"></script>
-<script src="../assets/js/apply.js"></script>
+<script src="../assets/js/apply.js?v=4"></script>
 </head>
 <body class="glow">
 
 <header class="top">
   <div class="wrap wrap-wide">
-    <a class="brand" href="./"><img src="../assets/img/kis-mark-white.png" alt=""><span>KIS OS</span></a>
+    <a class="brand" href="./"><img class="brand-logo" src="../assets/img/kis-logo-dark.svg" alt="KIS OS: Keep It Simple"></a>
     <a class="btn top-cta" href="#apply" data-apply>Book a call</a>
   </div>
 </header>
@@ -86,8 +85,8 @@
   <section class="v teal">
     <div class="in center">
       <p class="lab"><b>01</b>Why more clients won&#x27;t fix it</p>
-      <h2>More demand doesn&#x27;t fix the business. <span class="accent">It exposes it.</span></h2>
-      <p class="sub" style="margin-top:18px">Every new client adds to your week, until growth starts to feel like the problem.</p>
+      <h2>More demand doesn&#x27;t fix the business. <span class="accent nw">It exposes it.</span></h2>
+      <p class="sub" style="margin-top:18px">If the honest answer is you, that isn&#x27;t a coaching problem. Your business is ready to grow beyond what one person can carry.</p>
       <p class="punch" style="margin-top:22px">Tools solve pieces. KIS OS owns the handoffs between them.</p>
     </div>
   </section>
@@ -95,7 +94,7 @@
     <div class="in center">
       <p class="lab"><b>02</b>Who you&#x27;re working with</p>
       <h2>We don&#x27;t just build coaching businesses. <span class="accent">We operate them.</span></h2>
-      <p class="sub" style="margin-top:18px">KIS founder Josh Braden co-owns two seven-figure online coaching companies, and he&#x27;s inside both every week with the teams that win clients and deliver the coaching. Both run on KIS OS.</p>
+      <p class="sub" style="margin-top:18px">KIS founder Josh Braden co-owns two seven-figure online coaching companies. He&#x27;s not an advisor watching from the outside: he&#x27;s inside both every week with the teams that win clients and deliver the coaching. Both run on KIS OS.</p>
     </div>
     <div class="in"><div class="biz">
       <div><h3>Unstoppable 365</h3><p>Every new client gets something that feels custom and premium, and nobody builds each one by hand.</p></div>
@@ -109,11 +108,10 @@
       <p class="sub" style="margin-top:14px;max-width:720px">The software is the program. Our team is the follow-through. The calls and the community are the guidance.</p>
       <div class="three four">
         <div><h3>Infrastructure</h3><p>One system for the whole business, built around your brand. One accountable team keeps it running, with no cap on the help.</p></div>
-        <div><h3>Operating experience</h3><p>What works in our own coaching companies comes back to yours.</p></div>
+        <div><h3>Operating experience</h3><p>Every week in our own companies we learn how to win clients, deliver coaching, use AI and keep clients. The useful lessons come back to you.</p></div>
         <div><h3>Education</h3><p>Four optional weekly calls on AI, business strategy, marketing and technology. Join from day one, before your build is finished.</p></div>
         <div><h3>Community</h3><p>Coaches building businesses like yours. Some further ahead, some just starting.</p></div>
       </div>
-      <p class="pull">&ldquo;My favorite part is our weekly tech calls, where we get to ask questions in real-time and receive immediate feedback.&rdquo;<cite>Dan Flores, Become Relentless</cite></p>
     </div>
   </section>
   <section class="v green">
@@ -151,7 +149,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <img class="foot-logo" src="../assets/img/kis-wordmark-tagline.webp" alt="Keep It Simple: Build Less, Coach More.">
+    <img class="foot-logo" src="../assets/img/kis-logo-dark.svg" alt="KIS OS: Keep It Simple">
     <div>&copy; 2026 KIS. All rights reserved. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></div>
   </div>
 </footer>

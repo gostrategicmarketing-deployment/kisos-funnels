@@ -18,7 +18,7 @@
       ["us", "United States"], ["ca", "Canada"], ["other", "Somewhere else", 1]] },
     { key: "revenue", q: "Roughly what do you collect in a month?", hint: "So we send you to the right next step.", options: [
       ["0", "Under $5K, or fewer than 10 clients"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
-    { key: "tools", multi: true, q: "What do you pay for today to run leads, sales, onboarding and delivery?", hint: "Tap all that apply.", options: [
+    { key: "tools", multi: true, q: "What are you using today to run the business?", hint: "Tap all that apply.", options: [
       ["ghl", "GoHighLevel"], ["trainerize", "Trainerize"],
       ["other_app", "Another coaching app (TrueCoach, Everfit, Hubfit, others)"],
       ["email_dm", "Email or DM tools (Kit, ManyChat, others)"],
@@ -58,7 +58,7 @@
       '<p class="eyebrow">Your call with the KIS team</p>' +
       '<' + o.titleTag + '>Book a <span class="accent">call.</span></' + o.titleTag + '>' +
       '<p class="lede">' + esc(o.introLede || "It's a call with the KIS team about your business, not a software demo. We talk about where you want to take it next. A few quick questions, then pick a time.") + '</p>' +
-      '<div class="cta-row"><button class="btn block" type="button" data-start>Let\'s go</button></div>' +
+      '<div class="cta-row"><button class="btn block" type="button" data-start>Book a call</button></div>' +
       '<p class="cta-note">About a minute.</p></div>';
     o.questions.forEach(function (q) {
       h += '<div class="q" data-key="' + q.key + '"' + (q.multi ? " data-multi" : "") + (q.text ? " data-text" : "") + '>';
