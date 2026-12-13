@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#090909">
-<title>KIS OS | Who Would Onboard Them?</title>
+<title>KIS OS: If 10 New Clients Paid You Next Monday, Who Would Onboard Them?</title>
 <meta name="description" content="Build a coaching business that scales beyond you. KIS OS: the system, the team, the education and the community, from people who run two seven-figure coaching businesses on it.">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,14 +71,9 @@
   </section>
   <section style="padding-bottom:12px">
     <div class="wrap wrap-wide">
-      <div class="video video-wide vsl" id="vsl">
-        <video id="vslVideo" playsinline preload="none" poster="../assets/img/vsl-poster.jpg" controlsList="nodownload">
-          <source src="https://assets.cdn.filesafe.space/ZqqSk5vvTm9toiqVlr9p/media/6a59330da3791820f838dfac.mp4" type="video/mp4">
-        </video>
-        <button class="vsl-cover" type="button" id="vslPlay" aria-label="Play the KIS OS video with sound">
-          <span class="play" aria-hidden="true"></span>
-          <span class="vsl-tag">Play with sound</span>
-        </button>
+      <!-- Video: Josh, VSL v2 (recorded 2026-12-11, in edit). -->
+      <div class="video video-wide video-ph" id="vsl" role="img" aria-label="Video in production">
+        <p class="ph">Video in production: Josh on who onboards your next ten clients (about 3 minutes)</p>
       </div>
     </div>
     <div class="wrap">
@@ -163,17 +158,6 @@
 
 <script>
 (function () {
-  var v = document.getElementById("vslVideo"), cover = document.getElementById("vslPlay"), started = false;
-  cover.addEventListener("click", function () {
-    v.controls = true; cover.hidden = true; v.muted = false; v.play();
-    if (!started) { started = true; KIS.track("VSLPlay"); }
-  });
-  var marks = [25, 50, 75, 95], hit = {};
-  v.addEventListener("timeupdate", function () {
-    if (!v.duration) return;
-    var p = v.currentTime / v.duration * 100;
-    marks.forEach(function (m) { if (p >= m && !hit[m]) { hit[m] = 1; KIS.track("VSLProgress", { pct: m }); } });
-  });
   var section = document.getElementById("apply");
   var app = KIS.mountApply(document.getElementById("applyBox"), {
     titleTag: "h2", videoHref: "#vsl", scrollTarget: section,
@@ -184,8 +168,6 @@
     a.addEventListener("click", function (e) { e.preventDefault(); app.start(); });
   });
   if (location.hash === "#apply") app.start();
-  var vl = document.querySelector('a[href="#vsl"]');
-  if (vl) vl.addEventListener("click", function () { cover.hidden = true; v.controls = true; });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { document.body.classList.toggle("applying", es[0].isIntersecting); }, { rootMargin: "0px 0px -30% 0px" }).observe(section);
   }
