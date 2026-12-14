@@ -14,8 +14,6 @@
       ["in_person", "No, I only work in person", 1],
       ["vendor", "I run an agency or sell to coaches", 1],
       ["other", "My business isn't fitness, health or coaching", 1]] },
-    { key: "location", q: "Where is your business based?", options: [
-      ["us", "United States"], ["ca", "Canada"], ["other", "Somewhere else", 1]] },
     { key: "revenue", q: "Roughly what do you collect in a month?", hint: "So we send you to the right next step.", options: [
       ["0", "Under $5K, or fewer than 10 clients"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
     { key: "tools", multi: true, q: "What are you using today to run the business?", hint: "Tap all that apply.", options: [
@@ -37,7 +35,6 @@
 
   var NOT_YET = {
     business: "KIS OS is built for fitness, health and coaching businesses. If yours is in another field, or you sell to coaches rather than coach, it isn't the right fit.",
-    location: "Right now KIS OS works with coaches in the US and Canada, so we can't take your call yet.",
     size: "KIS OS is built for coaches who already have a proven offer and clients coming in. Under about $5K a month or 10 clients, the system isn't your bottleneck yet."
   };
 
@@ -149,10 +146,10 @@
     function go(n) { hist.push(i); show(n); }
     function dqReason() {
       if (opts.dq) return opts.dq(lead);
-      // Hard stops only (2026-12-02): not a coaching business, agencies and vendors, outside the US and Canada.
+      // Hard stops only (2026-12-02): not a coaching business, agencies and vendors.
+      // Location question removed 2026-12-14 (Phil): ads target the US only, so it is not asked.
       // In person only and under the $5K floor no longer stop the lead: they book on the review calendar.
       if (["vendor", "other"].indexOf(lead.business) > -1) return "business";
-      if (lead.location === "other") return "location";
       return null;
     }
     // Next unanswered question; answers already in sessionStorage are skipped.
