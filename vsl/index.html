@@ -60,7 +60,7 @@
 </style>
 <script src="../assets/js/funnel.js"></script>
 <script src="../assets/js/calendar.js"></script>
-<script src="../assets/js/apply.js?v=6"></script>
+<script src="../assets/js/apply.js?v=7"></script>
 </head>
 <body class="glow">
 
@@ -109,6 +109,7 @@
 (function () {
   var section = document.getElementById("apply");
   var app = KIS.mountApply(document.getElementById("applyBox"), {
+    autoStart: true,
     titleTag: "h2", videoHref: "#vsl", scrollTarget: section,
     introLede: "A few quick questions so we come to the call already knowing your business, then you pick a time.",
     onVideo: function () { document.getElementById("vsl").scrollIntoView({ behavior: "smooth", block: "center" }); }

@@ -165,7 +165,9 @@
       return idx.contact;
     }
     function advance() { go(next()); }
-    function save(key, v) { lead[key] = v; delete lead.dq; KIS.set({ lead: lead }); }
+    var bookStarted = false;
+    // autoStart pages show question 1 on load, so BookStart fires on the first answer, not on page view.
+    function save(key, v) { if (!bookStarted) { bookStarted = true; KIS.track("BookStart"); } lead[key] = v; delete lead.dq; KIS.set({ lead: lead }); }
     function restart() {
       KEYS.forEach(function (k) { delete lead[k]; }); delete lead.dq; KIS.set({ lead: lead });
       root.querySelectorAll(".choice.sel").forEach(function (b) { b.classList.remove("sel"); });
@@ -177,7 +179,7 @@
 
     // Public: start (or resume) from any "Book" button on the page.
     root.start = function () {
-      if (steps[i].getAttribute("data-key") === "intro") { KIS.track("BookStart"); advance(); }
+      if (steps[i].getAttribute("data-key") === "intro") { bookStarted = true; KIS.track("BookStart"); advance(); }
       else scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
@@ -273,6 +275,7 @@
     }
 
     show(idx.intro, true);
+    if (opts.autoStart) show(idx.intro + 1, true);
     return root;
   };
 })();
