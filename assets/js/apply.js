@@ -14,6 +14,8 @@
       ["in_person", "No, I only work in person", 1],
       ["vendor", "I run an agency or sell to coaches", 1],
       ["other", "My business isn't fitness, health or coaching", 1]] },
+    { key: "revenue", q: "Roughly what do you collect in a month?", hint: "So we send you to the right next step.", options: [
+      ["0", "Under $5K, or fewer than 10 clients"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
     { key: "tools", multi: true, q: "What are you using today to run the business?", hint: "Tap all that apply.", options: [
       ["ghl", "GoHighLevel"], ["trainerize", "Trainerize"],
       ["other_app", "Another coaching app (TrueCoach, Everfit, Hubfit, others)"],
@@ -38,9 +40,10 @@
 
   // Standard fit rule (2026-12-02, from the 11-30 two-calendar plan): passes the hard stops but is in
   // person only or can't invest in the next 30 days -> review calendar.
-  // No income screen (Phil 2026-12-18): KIS has something for every coach.
+  // Income screens, never excludes (Phil 2026-12-18): under the floor goes to the review calendar, everyone can book.
   function defaultRoute(l) {
     if (l.business === "in_person") return "review";
+    if (l.revenue != null && Number(l.revenue) < KIS.ICP_FLOOR) return "review";
     if (l.invest === "no") return "review";
     return "main";
   }
