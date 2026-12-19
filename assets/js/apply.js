@@ -28,9 +28,8 @@
       ["growth", "A launch, ads or a new hire is coming"],
       ["other", "Something else"]] },
     { key: "invest", q: "If it's the right fit, are you in a position to invest in the next 30 days?", options: [
-      ["yes", "Yes"], ["depends", "Depends on the plan"], ["no", "Not in the next 30 days"]] },
-    { key: "must_have", text: true, q: "What has to be there for this to make sense for you?", hint: "A line or two is plenty.",
-      placeholder: "For example: keep my coaching app, and stop chasing payments by hand." }
+      ["yes", "Yes"], ["depends", "Depends on the plan"], ["no", "Not in the next 30 days"]] }
+    // "What has to be there for this to make sense for you?" (must_have) removed 2026-12-15 (Phil). funnel.js still sends must_have, now empty.
   ];
 
   var NOT_YET = {
