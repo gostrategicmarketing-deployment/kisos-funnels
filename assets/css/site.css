@@ -431,3 +431,14 @@ body.applying .sticky { transform: translateY(110%); }
 .panel .list li { border-color: rgba(255, 255, 255, 0.1); }
 .callouts { display: grid; gap: 8px; margin-top: 20px; }
 .callouts p { margin: 0; background: rgba(0, 0, 0, 0.35); border-radius: 10px; padding: 12px 14px; color: var(--text); font-size: 15px; }
+
+/* VSL: plays muted on load under a big play button; the click restarts it with sound (Phil 2026-12-18, same as U365). */
+.video { position: relative; }
+.vsl-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;margin:0;padding:0;border:0;background:rgba(0,0,0,.34);color:#fff;font:inherit;cursor:pointer}
+.vsl-cover .big-play{width:clamp(70px,19%,132px);height:auto;aspect-ratio:1;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 34px rgba(0,0,0,.55);animation:vslpulse 1.8s ease-out infinite}
+.vsl-cover .big-play svg{width:46%;height:46%;margin-left:8%;fill:#000}
+.vsl-cover .big-label{font-size:clamp(12px,2.4vw,19px);font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:rgba(0,0,0,.78);color:#fff;padding:9px 18px;border-radius:999px}
+.vsl-cover:hover .big-play{filter:brightness(1.1)}
+.vsl-cover:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@keyframes vslpulse{0%{outline:0 solid rgba(255,255,255,.65);outline-offset:0}100%{outline:3px solid rgba(255,255,255,0);outline-offset:18px}}
+@media (prefers-reduced-motion:reduce){.vsl-cover .big-play{animation:none}}
