@@ -77,15 +77,19 @@
     });
     h += '<div class="q" data-key="contact"><h2><span data-contact-lead>' + (o.contactLead ? esc(o.contactLead) : "Good fit.") + '</span> <span class="accent">Where do we send the invite?</span></h2>' +
       '<form class="form" novalidate style="margin-top:22px">' +
+      '<div data-cpart="1">' +
       '<div class="field"><label for="ap-fn">First name</label><input id="ap-fn" name="first_name" type="text" autocomplete="given-name" required></div>' +
       '<div class="field"><label for="ap-em">Email</label><input id="ap-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>' +
-      '<div class="field"><label for="ap-ph">Mobile</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>' +
+      '<div class="err" role="alert" data-err1></div>' +
+      '<button class="btn block" type="button" data-cnext>Next</button>' +
+      '</div><div data-cpart="2" hidden>' +
+      '<div class="field"><label for="ap-ph">Mobile</label><input id="ap-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><p class="consent" style="margin-top:6px">So we can text you to confirm your call.</p></div>' +
       '<div class="field"><label for="ap-pe">Partner or co-founder joining? Their email (optional)</label><input id="ap-pe" name="partner_email" type="email" autocomplete="off" inputmode="email"><p class="consent" style="margin-top:6px">We only use this to send them the invite for this call.</p></div>' +
       '<label class="consent consent-check"><input type="checkbox" name="sms_ok"> <span>I agree Keep It Simple (KIS) may call and text me at this number about my call and KIS OS, including with automated technology. Consent is not a condition of purchase. Msg frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>' +
       '<p class="consent">We email your invite and call details either way. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></p>' +
       '<div class="err" role="alert" data-err></div>' +
       '<button class="btn block" type="submit">Next: pick a time</button>' +
-      '</form></div>';
+      '</div></form></div>';
     h += '<div class="q" data-key="calendar"><h2>Pick a time, <span class="accent" data-first-name>friend</span>.</h2>' +
       '<div class="cal-embed" data-cal></div></div>';
     h += '<div class="q" data-key="notyet"><p class="eyebrow">An honest answer</p>' +
@@ -139,12 +143,31 @@
       root.classList.toggle("started", key !== "intro");
       back.hidden = hist.length === 0 || key === "notyet" || hist[hist.length - 1] === idx.intro;
       count.textContent = label(key);
+      if (key === "contact") contactPart(1);
       if (key === "contact" && !opts.contactLead) $("[data-contact-lead]").textContent = routeOf() === "review" ? "Thanks." : "Good fit.";
       if (key === "calendar") embedCalendar();
       root.querySelectorAll("[data-first-name]").forEach(function (el) { if (lead.first_name) el.textContent = lead.first_name; });
       if (!noScroll) scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function go(n) { hist.push(i); show(n); }
+    // Contact details on two screens (Phil 2026-12-18): first name + email, then mobile and consent.
+    var cpart = 1;
+    function contactPart(n) {
+      cpart = n;
+      root.querySelector('[data-cpart="1"]').hidden = n !== 1;
+      root.querySelector('[data-cpart="2"]').hidden = n !== 2;
+      count.textContent = n === 1 ? "Almost there" : "Last step";
+      if (n === 2) back.hidden = false;
+    }
+    function contactNext() {
+      var err = $("[data-err1]"), fn = f.first_name.value.trim(), em = f.email.value.trim();
+      if (!fn) { err.textContent = "Please add your first name."; return; }
+      if (!KIS.validEmail(em)) { err.textContent = "Please add a valid email."; return; }
+      err.textContent = "";
+      lead.first_name = fn; lead.email = em; KIS.set({ lead: lead });
+      contactPart(2);
+      f.phone.focus();
+    }
     function dqReason() {
       if (opts.dq) return opts.dq(lead);
       // Hard stops only (2026-12-02): not a coaching business, agencies and vendors.
@@ -187,7 +210,11 @@
     };
 
     $("[data-start]").addEventListener("click", root.start);
-    back.addEventListener("click", function () { if (hist.length) show(hist.pop()); });
+    back.addEventListener("click", function () {
+      if (steps[i].getAttribute("data-key") === "contact" && cpart === 2) { contactPart(1); back.hidden = hist.length === 0; return; }
+      if (hist.length) show(hist.pop());
+    });
+    $("[data-cnext]").addEventListener("click", contactNext);
     $("[data-restart]").addEventListener("click", function (e) { e.preventDefault(); restart(); });
     if (opts.onVideo) $("[data-video]").addEventListener("click", function (e) { e.preventDefault(); opts.onVideo(); });
 
@@ -230,6 +257,7 @@
     // Contact step: save, post the application to HighLevel (KIS.postLead), then show the calendar.
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (cpart === 1) { contactNext(); return; }
       var err = $("[data-err]");
       var fn = f.first_name.value.trim(), em = f.email.value.trim(), ph = f.phone.value.trim();
       if (!fn) { err.textContent = "Please add your first name."; return; }
