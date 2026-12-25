@@ -146,14 +146,15 @@
 <script>
 (function () {
   var section = document.getElementById("apply");
-  // Three questions. Under the revenue floor, or not investing in 30 days, goes to the review calendar.
+  // Three soft questions (Phil 2026-12-25). In person only, or under 10 clients, goes to the review calendar.
   var app = KIS.mountApply(document.getElementById("applyBox"), {
     autoStart: true, titleTag: "h2", videoHref: "#vsl", scrollTarget: section, contactLead: "Almost done.",
     questions: [
       { key: "business", q: "Do you coach online?", options: [["online", "Yes"], ["hybrid", "Yes, and in person too"], ["in_person", "Not yet, only in person"], ["other", "I'm not a coach"]] },
-      { key: "revenue", q: "Roughly what does your coaching bring in each month?", options: [["0", "Under $5K"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
-      { key: "invest", q: "If it's the right fit, are you in a position to invest in the next 30 days?", options: [["yes", "Yes"], ["depends", "Depends on the plan"], ["no", "Not in the next 30 days"]] }
+      { key: "why_now", q: "What would you most like help with?", options: [["leads_slip", "Following up with leads"], ["onboarding", "Getting new clients set up"], ["tool_costs", "Tools that don't talk to each other"], ["capacity", "Keeping up with more clients"], ["other", "Something else"]] },
+      { key: "clients", q: "About how many clients do you coach right now?", options: [["0", "Under 10"], ["10", "10 to 24"], ["25", "25 to 49"], ["50", "50 or more"]] }
     ],
+    route: function (l) { return l.business === "in_person" || Number(l.clients) < 10 ? "review" : "main"; },
     onVideo: function () { document.getElementById("vsl").scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
   document.querySelectorAll("[data-apply]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); app.start(); }); });
