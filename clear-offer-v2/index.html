@@ -74,8 +74,8 @@
 <main>
   <section class="hero2">
     <div class="in">
-      <p class="what">Done-for-you booking, payments and onboarding for online fitness coaches</p>
-      <h1>Sign and onboard new coaching clients without doing all the admin yourself, <span class="how">using the operating system behind <b>two seven-figure coaching companies</b>, built into your business in <b>about eight weeks</b>.</span></h1>
+      <p class="what">For online fitness coaches</p>
+      <h1>Sign and onboard new clients without doing all the admin yourself <span class="how">We build the system for you in <b>about eight weeks</b>.</span></h1>
       <p class="step"><span>Step 1:</span> Watch the video</p>
       <div class="video" id="vsl"><video src="https://files.leadconnectorhq.com/file/6b21ee4903d50ae17ebdcbd9/kis-short-vsl-kis0489-v04.mp4" autoplay muted controls playsinline preload="auto" poster="poster.webp" style="width:100%;height:100%;display:block;background:#000"></video></div>
       <a class="btn" href="#apply" data-apply>Book a call</a>
@@ -85,7 +85,7 @@
 
   <section class="apply-section" id="apply">
     <div class="in">
-      <p class="step"><span>Step 2:</span> Two quick questions, your details, then pick a time</p>
+      <p class="step"><span>Step 2:</span> Three quick questions, your details, then pick a time</p>
       <p class="callnote">It&#x27;s a call with the KIS team about your business, not a software demo. We talk about where you want to take it next.</p>
       <div id="applyBox"></div>
     </div>
@@ -147,12 +147,13 @@
 <script>
 (function () {
   var section = document.getElementById("apply");
-  // Two questions only. Revenue still picks the calendar (under the floor goes to the review calendar).
+  // Three questions. Under the revenue floor, or not investing in 30 days, goes to the review calendar.
   var app = KIS.mountApply(document.getElementById("applyBox"), {
     autoStart: true, titleTag: "h2", videoHref: "#vsl", scrollTarget: section, contactLead: "Almost done.",
     questions: [
       { key: "business", q: "Do you coach online?", options: [["online", "Yes"], ["hybrid", "Yes, and in person too"], ["in_person", "Not yet, only in person"], ["other", "I'm not a coach"]] },
-      { key: "revenue", q: "Roughly what does your coaching bring in each month?", options: [["0", "Under $5K"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] }
+      { key: "revenue", q: "Roughly what does your coaching bring in each month?", options: [["0", "Under $5K"], ["5000", "$5K to $20K"], ["20000", "$20K to $50K"], ["50000", "$50K or more"]] },
+      { key: "invest", q: "If it's the right fit, are you in a position to invest in the next 30 days?", options: [["yes", "Yes"], ["depends", "Depends on the plan"], ["no", "Not in the next 30 days"]] }
     ],
     onVideo: function () { document.getElementById("vsl").scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
