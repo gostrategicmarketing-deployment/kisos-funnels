@@ -24,7 +24,7 @@
   .top .in { display:flex; align-items:center; justify-content:space-between; height:64px; } .top img { height:34px; width:auto; } .top .btn { padding:11px 20px; font-size:15px; min-height:44px; margin:0; }
   .lab { font-weight:700; font-size:13px; line-height:1.4; letter-spacing:.09em; text-transform:uppercase; color:#00713b; margin:0 0 14px; } .dk .lab { color:var(--cy); }
   main h2 { font-weight:700; font-size:clamp(31px,8vw,52px); line-height:1.08; letter-spacing:-.035em; margin:0; text-wrap:balance; }
-  main h2 span { color:#67736d; } .dk h2 span { color:#98a59f; } main h2 em { font-style:italic; font-weight:800; color:#00713b; } .dk h2 em { color:var(--cy); }
+  main h2 span,.dk h2 span { color:inherit; } main h2 em { font-style:italic; font-weight:800; color:#00713b; } .dk h2 em { color:var(--cy); }
   .lead { font-size:18px; line-height:1.6; color:var(--mut); margin:18px 0 0; max-width:620px; text-wrap:pretty; } .dk .lead { color:#c3ccc8; }
   section { padding:76px 0; } .lt { background:#fff; color:var(--ink); } .sf { background:var(--soft); color:var(--ink); } .lt h2,.lt h3,.lt b,.sf h2,.sf h3,.sf b { color:var(--ink); }
   .c { text-align:center; } .c .lead { margin-left:auto; margin-right:auto; }
@@ -103,6 +103,14 @@
   .apply-section .apply :is(.choice,.btn,input,.back):focus-visible { outline:3px solid #00713b; outline-offset:3px; } .apply h2:focus { outline:0; }
   .foot a { display:inline-block; padding:12px 0; }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  /* Review pass 2 */
+  .h1b { margin:10px 0 0; font-weight:700; font-size:clamp(20px,5.3vw,31px); line-height:1.2; letter-spacing:-.025em; color:#fff; text-wrap:balance; text-align:left; }
+  .und { margin:16px 0 0; font-weight:600; font-size:16px; line-height:1.45; color:#dbe3df; text-align:left; } .why .btn { margin-top:26px; }
+  @media (min-width:980px) { .hero h1 { font-size:52px; } }
+  @media (max-width:979px) { .hero .cta { order:1; } .hero .video { order:2; } }
+  .sh + .fine { margin:10px 0 24px; } .sh ~ #stories { margin-top:0; }
+  .apply-section .lead + .ck { grid-template-columns:1fr; }
+  @media (min-width:640px) { .gr .inc { grid-template-columns:1fr 1fr; } } .gr h2 span { display:block; color:#000; }
 </style>
 <script src="../assets/js/funnel.js"></script>
 <script src="../assets/js/calendar.js"></script>
@@ -116,15 +124,16 @@
     <div class="in hg">
       <div class="ht">
         <p class="lab">For online fitness, nutrition and wellness coaches</p>
-        <h1>Add up to <em>$10,784*</em> a month in profit <span>with telehealth under your own brand</span></h1>
+        <h1>Add up to <em>$10,784*</em> a month in profit</h1>
+        <p class="h1b">with telehealth under your own brand</p>
         <p class="basis">*Projection for a business with about 500 clients, based on average purchases. Smaller businesses should expect less. Results vary and aren't guaranteed.</p>
-        <p class="lead">Your clients get lab testing and licensed providers under your name. KIS OS, the system that runs your business, comes with it free.</p>
+        <p class="lead">Your clients already trust you. When they want lab testing or a licensed provider, send them to your own brand.</p>
       </div>
       <!-- VIDEO SLOT: replace .vph with the finished KIS RX VSL and add ../assets/js/vsl.js -->
       <div class="video" id="vsl"><div class="vph"><i aria-hidden="true"></i><b>New KIS RX video goes here</b></div></div>
       <div class="cta">
         <a class="btn" href="#apply" data-apply>Book a call</a>
-        <ul class="ck"><li>Your name and logo</li><li>Licensed providers</li><li>At-home lab testing</li><li>KIS OS included free</li></ul>
+        <p class="und">KIS OS, the system that runs your business, is included free.</p>
       </div>
     </div>
     <div class="strip"><ul class="in"><li><b>185</b>coaching businesses run on KIS OS</li><li><b>2</b>seven-figure coaching companies our founder co-owns</li><li><b>50 states</b>of provider coverage</li><li><b>LegitScript</b>certified telehealth platform</li></ul></div>
@@ -136,8 +145,9 @@
       <img class="shot" src="text.webp" alt="A client's text message on a coach's phone: Random question. Who do you use for bloodwork?" width="800" height="1000" loading="lazy">
       <div>
         <h2>&ldquo;Who do you use for bloodwork?&rdquo;</h2>
-        <div class="vs"><div><h3>Send them somewhere else</h3><p>Their logo. Their emails. Their next offer.</p></div><div class="y"><h3>Send them your own link</h3><p>Your logo. Your client. Your income.</p></div></div>
+        <div class="vs"><div><h3>Send them somewhere else</h3><p>You earned the trust. Another company gets the sale.</p></div><div class="y"><h3>Send them your own link</h3><p>Your logo. Your client. Your income.</p></div></div>
         <p class="say">Somebody will always coach for less. Give your clients a reason to stay that isn't your price.</p>
+        <a class="btn" href="#apply" data-apply>Book a call</a>
       </div>
     </div>
   </section>
@@ -145,7 +155,7 @@
   <section class="lt" id="how">
     <div class="in c">
       <h2>You coach. <span>KIS RX handles the medical side.</span></h2>
-      <ol class="path"><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><i>1</i></span><div><small>You</small><h3>Share your link</h3><p>Your site. Your name, logo and colors.</p></div></li><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3"/><path d="M8 15h8"/></svg><i>2</i></span><div><small>Your client</small><h3>Takes a lab test at home</h3><p>The kit gets picked up at their door. Testing through LabCorp and Quest.</p></div></li><li class="k"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 9 3v-3"/><circle cx="19" cy="13" r="2"/></svg><i>3</i></span><div><small>KIS RX</small><h3>A licensed provider reviews it</h3><p>Board-certified. They make every medical decision.</p></div></li><li class="k"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><i>4</i></span><div><small>KIS RX</small><h3>Care ships to their door</h3><p>Only if the provider decides treatment is right.</p></div></li><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3m10 0h3M7 8v8m10-8v8M7 12h10"/></svg><i>5</i></span><div><small>You</small><h3>Keep coaching</h3><p>Same client. One more way you help them.</p></div></li></ol>
+      <ol class="path"><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><i>1</i></span><div><h3>Share your link</h3><p>Your site. Your name, logo and colors.</p></div></li><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3"/><path d="M8 15h8"/></svg><i>2</i></span><div><h3>Your client takes a lab test at home</h3><p>The kit gets picked up at their door. Testing through LabCorp and Quest.</p></div></li><li class="k"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 9 3v-3"/><circle cx="19" cy="13" r="2"/></svg><i>3</i></span><div><h3>A licensed provider reviews it</h3><p>Board-certified. They make every medical decision.</p></div></li><li class="k"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><i>4</i></span><div><h3>Care ships to their door</h3><p>Only if the provider decides treatment is right.</p></div></li><li class=""><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3m10 0h3M7 8v8m10-8v8M7 12h10"/></svg><i>5</i></span><div><h3>You keep coaching</h3><p>You're still the coach they come to.</p></div></li></ol>
       <a class="btn mt" href="#apply" data-apply>Book a call</a>
     </div>
   </section>
@@ -153,7 +163,7 @@
   <section class="dk">
     <div class="in c">
       <h2>Your website. Your app. <em>Your name on both.</em></h2>
-      <p class="lead">If your clients train in Trainerize, they open it right from the menu.</p>
+      <p class="lead">They train with you. When they want to go further, they tap a button with your name on it. If they use Trainerize, it's right in the menu.</p>
       <div class="scr" role="img" aria-label="Example of a coach's telehealth website, with a coaching app menu that shows Workouts, Meals, Check-ins and Telehealth"><div class="br" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><b>yourname.com</b></div><div class="site"><div class="n">YOUR NAME<span>How it works&ensp; Labs&ensp; Support</span></div><p class="h">Better health starts here.</p><p class="p">Lab testing and licensed providers, from the coach you already know.</p><span class="f">Get started</span></div></div><div class="ph" aria-hidden="true"><b>Your app</b><span>Workouts</span><span>Meals</span><span>Check-ins</span><span class="on">Telehealth</span></div></div>
       <p class="cap">Example screens. Yours carry your name, logo and colors.</p>
     </div>
@@ -161,8 +171,8 @@
 
   <section class="gr">
     <div class="in">
-      <h2>Sign up with KIS RX. <span>The rest is included.</span></h2>
-      <ul class="inc"><li class="main"><b>KIS RX</b>Your own telehealth website, lab testing, licensed providers and secure client messages.</li><li><small>Included free</small><b>Trainerize</b>Coach your clients in one app.</li><li><small>Included free</small><b>FitMetrix</b>See their progress, nutrition and accountability.</li><li><small>Included free</small><b>GoHighLevel</b>Follow up with leads, book calls and take payments.</li><li><small>Included free</small><b>The team</b>We set it up, look after it and answer questions on weekly calls.</li></ul>
+      <h2>Sign up with KIS RX. <span>KIS OS comes with it, free.</span></h2>
+      <ul class="inc"><li class="main"><b>KIS RX</b>Your own telehealth website, lab testing, licensed providers and secure client messages.</li><li><b>Run your coaching business</b>Train clients, track their progress, follow up with leads and take payments. Trainerize, FitMetrix and GoHighLevel are included.</li><li><b>A team behind you</b>We set it up, look after it and answer your questions on weekly calls.</li></ul>
     </div>
   </section>
 
@@ -170,11 +180,11 @@
     <div class="in">
       <div class="fo">
         <figure><img src="josh.webp" alt="Josh Braden, founder of KIS" width="1000" height="586" loading="lazy"><figcaption>Josh Braden, founder</figcaption></figure>
-        <div><h2>We don't just build coaching businesses. <em>We operate them.</em></h2><p class="lead">Josh co-owns Unstoppable 365 and Silverback Coaching. Both are seven-figure companies, and both run on KIS OS, the system that comes with KIS RX.</p></div>
+        <div><h2>We don't just build coaching businesses. <em>We operate them.</em></h2><p class="lead">Josh co-owns Unstoppable 365 and Silverback Coaching. Both are seven-figure companies, and both run on KIS OS. You get the same system.</p></div>
       </div>
-      <h3 class="sh">What coaches say about KIS OS, the system you get with KIS RX</h3>
-      <div id="stories"><article><button type="button" class="play" data-yt="YOoLf_w6oxY" aria-label="Play Karamo Brown's video"><img src="karamo.webp" alt="Karamo Brown" width="360" height="360" loading="lazy"></button><div><p>&ldquo;Our success is only happening because we hired and partnered with this team.&rdquo;</p><p class="who"><b>Karamo Brown</b>KE Wellness</p></div></article><article><button type="button" class="play" data-yt="en9wcG5LPUk" aria-label="Play Matthew Silva's video"><img src="matthew.webp" alt="Matthew Silva" width="360" height="360" loading="lazy"></button><div><p>&ldquo;I see their services as the catalyst that took my company from a six-figure business to a seven-figure business.&rdquo;</p><p class="who"><b>Matthew Silva</b>Ready Evolve</p></div></article><article><button type="button" class="play" data-yt="ljPLehsNiDk" aria-label="Play Ali Gilbert's video"><img src="ali.webp" alt="Ali Gilbert" width="360" height="360" loading="lazy"></button><div><p>&ldquo;KIS OS brought all of our programs and tech together, making the client onboarding process completely hands-off and rapid.&rdquo;</p><p class="who"><b>Ali Gilbert</b>Silverback Coaching, co-owned by Josh</p></div></article><article><button type="button" class="play" data-yt="eyeirSkCGws" aria-label="Play Taylor Ross's video"><img src="taylor.webp" alt="Taylor Ross" width="360" height="360" loading="lazy"></button><div><p>&ldquo;They developed an amazing landing page and back-end system that allows my business to scale without me having to constantly worry about daily administrative tasks.&rdquo;</p><p class="who"><b>Taylor Ross</b>CRWN Athletics</p></div></article></div>
-      <p class="fine">These are their own experiences with KIS OS, not a promise about your results.</p>
+      <h3 class="sh">What coaches say about KIS OS</h3>
+      <p class="fine">These are their own experiences with KIS OS, not with KIS RX, and not a promise about your results.</p>
+      <div id="stories"><article><button type="button" class="play" data-yt="en9wcG5LPUk" aria-label="Play Matthew Silva's video"><img src="matthew.webp" alt="Matthew Silva" width="360" height="360" loading="lazy"></button><div><p>&ldquo;I see their services as the catalyst that took my company from a six-figure business to a seven-figure business.&rdquo;</p><p class="who"><b>Matthew Silva</b>Ready Evolve</p></div></article><article><button type="button" class="play" data-yt="eyeirSkCGws" aria-label="Play Taylor Ross's video"><img src="taylor.webp" alt="Taylor Ross" width="360" height="360" loading="lazy"></button><div><p>&ldquo;They developed an amazing landing page and back-end system that allows my business to scale without me having to constantly worry about daily administrative tasks.&rdquo;</p><p class="who"><b>Taylor Ross</b>CRWN Athletics</p></div></article><article><button type="button" class="play" data-yt="ljPLehsNiDk" aria-label="Play Ali Gilbert's video"><img src="ali.webp" alt="Ali Gilbert" width="360" height="360" loading="lazy"></button><div><p>&ldquo;KIS OS brought all of our programs and tech together, making the client onboarding process completely hands-off and rapid.&rdquo;</p><p class="who"><b>Ali Gilbert</b>Silverback Coaching, co-owned by Josh</p></div></article><article><button type="button" class="play" data-yt="YOoLf_w6oxY" aria-label="Play Karamo Brown's video"><img src="karamo.webp" alt="Karamo Brown" width="360" height="360" loading="lazy"></button><div><p>&ldquo;Our success is only happening because we hired and partnered with this team.&rdquo;</p><p class="who"><b>Karamo Brown</b>KE Wellness</p></div></article></div>
     </div>
   </section>
 
@@ -182,7 +192,7 @@
     <div class="in fq">
       <div><h2>What coaches ask <span>before they book.</span></h2></div>
       <div class="faq">
-        <details><summary>Do I need a medical license?</summary><p>Licensed providers give the medical care and make every medical decision. You coach. We'll go over your state on the call.</p></details>
+        <details><summary>Do I need a medical license?</summary><p>Board-certified, licensed providers give the medical care and make every medical decision, with coverage in all 50 states. You coach.</p></details>
         <details><summary>I don't have 500 clients. Is this for me?</summary><p>It can be, if you have at least 10 clients and collect $5,000 or more a month. With fewer than 500 clients, expect less than $10,784. Bring your client count and we'll talk about what telehealth could add at your size.</p></details>
         <details><summary>Do I have to change the app I use now?</summary><p>No. If your coaching app works, you keep it, and your clients use your telehealth website. If they train in Trainerize, they can also open it from the menu.</p></details>
         <details><summary>Where is it available?</summary><p>KIS RX is for coaching businesses and clients in the United States.</p></details>
@@ -194,10 +204,9 @@
     <div class="in ap">
       <div>
         <h2>Next time they ask, <em>send your own link.</em></h2>
-        <p class="lead">Answer 3 quick questions, add your details and pick a time. It's about 40 minutes with the KIS team. A conversation, not a demo.</p>
-        <ul class="ck"><li>Where you want to take your business</li><li>What telehealth could add with your client count</li><li>How you'd get paid and what it would take</li></ul>
+        <p class="lead">Answer 3 quick questions, add your details and pick a time. About 40 minutes with the KIS team. A conversation, not a demo.</p>
+        <ul class="ck"><li>What telehealth could add with your client count</li><li>How you'd get paid and what it would take</li><li>Where you want to take your business</li></ul>
         <p class="bonus"><b>Bonus:</b> Show up to your call and get a FREE AI setter when you join.</p>
-        <p class="fine">185 coaching businesses run on KIS OS. KIS RX is LegitScript certified and HIPAA compliant.</p>
       </div>
       <div id="applyBox"></div>
     </div>
@@ -207,6 +216,7 @@
 
 <footer class="foot"><div class="in">
 <p>This page is for coaching business owners and is not medical advice. Care is provided by licensed healthcare providers, who decide whether any treatment or prescription is appropriate. A prescription is never guaranteed. KIS RX is for coaching businesses and clients in the United States.</p>
+<p>Unstoppable 365 and Silverback Coaching are co-owned by Josh Braden. Their results are not a promise of yours.</p>
 &copy; 2026 KIS. All rights reserved. <a href="https://kisos.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://kisos.com/terms" target="_blank" rel="noopener">Terms</a></div></footer>
 
 <script>
@@ -231,6 +241,8 @@
   });
   document.querySelectorAll("[data-apply]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); app.start(); }); });
   if (location.hash === "#apply") app.start();
+  // The shared form names KIS OS only; this page is about KIS RX too.
+  [].forEach.call(document.querySelectorAll("#applyBox .consent-check span"), function (s) { s.textContent = s.textContent.replace("my call and KIS OS", "my call, KIS RX and KIS OS"); });
   // Move focus to the new question so keyboard and screen reader users get it.
   document.getElementById("applyBox").addEventListener("click", function (e) {
     if (!e.target.closest(".choice, .back")) return;
